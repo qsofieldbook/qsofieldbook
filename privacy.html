@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja" data-title-ja="QSO手帳 プライバシーポリシー" data-title-en="QSO Field Book Privacy Policy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QSO手帳 プライバシーポリシー</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="QSO手帳 / QSO Field Book">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;700&display=swap">
+<style>
+:root {
+  /* 方眼の上に置いた計器パネル:アプリと同じオリーブドラブと面取りの枠 */
+  --bg: #eef0e6; --panel: #fbfcf7; --ink: #1d2116; --muted: #5d6450; --line: #c9cfb8;
+  --accent: #6b7c2c; --accent-ink: #f6f8ee; --grid: rgba(107,124,44,.07);
+  --display: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --body: "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d0f0a; --panel: #171a12; --ink: #e8ecdc; --muted: #9aa287; --line: #333a26;
+  --accent: #9fb24a; --accent-ink: #0d0f0a; --grid: rgba(159,178,74,.06); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d0f0a; --panel: #171a12; --ink: #e8ecdc; --muted: #9aa287; --line: #333a26;
+  --accent: #9fb24a; --accent-ink: #0d0f0a; --grid: rgba(159,178,74,.06); color-scheme: dark }
+* { box-sizing: border-box }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.8 var(--body);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 24px }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
+.brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none }
+.brand img { width: 44px; height: 44px; border-radius: 10px }
+.brand b { font: 700 18px/1.2 var(--display); letter-spacing: .02em }
+.brand small { display: block; font: 500 11px/1.4 var(--display); color: var(--muted); letter-spacing: .12em; text-transform: uppercase }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--panel) }
+.lang button { font: 600 13px/1 var(--display); border: 0; background: none; color: var(--muted); padding: 8px 14px; border-radius: 999px; cursor: pointer }
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink) }
+.lang button:focus-visible, a:focus-visible, .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.panel { position: relative; background: var(--panel); border: 1px solid var(--line); padding: 24px;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px) }
+.eyebrow { font: 600 11px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px }
+h1 { font: 700 clamp(26px, 5vw, 34px)/1.25 var(--body); margin: 0 0 8px; text-wrap: balance }
+h2 { font: 700 20px/1.4 var(--body); margin: 0 0 12px; text-wrap: balance }
+h3 { font: 700 16px/1.5 var(--body); margin: 20px 0 4px }
+p { margin: 0 0 12px } p:last-child { margin-bottom: 0 }
+.lead { color: var(--muted); max-width: 60ch }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
+code { font: 600 15px/1.4 var(--display); background: var(--bg); border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px; word-break: break-all; user-select: all }
+.copy { font: 600 13px/1 var(--display); border: 1px solid var(--accent); color: var(--accent); background: none; padding: 9px 14px; border-radius: 6px; cursor: pointer }
+.note { font-size: 14px; color: var(--muted) }
+dl { margin: 0; display: grid; gap: 0 }
+dt { font-weight: 700; padding-top: 16px; border-top: 1px solid var(--line) }
+dt:first-child { border-top: 0; padding-top: 0 }
+dd { margin: 4px 0 16px; color: var(--ink) }
+dd:last-child { margin-bottom: 0 }
+.date { font: 500 14px/1.6 var(--display); color: var(--muted); margin-top: 20px }
+nav.links { display: flex; gap: 8px 20px; flex-wrap: wrap; font-size: 14px }
+a { color: var(--accent); text-underline-offset: 3px }
+footer { font-size: 13px; color: var(--muted) }
+[data-l="en"] { display: none }
+:root[data-lang="en"] [data-l="en"] { display: revert }
+:root[data-lang="en"] [data-l="ja"] { display: none }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<div class="bar">
+  <a class="brand" href="index.html"><img src="icon.png" alt="" width="44" height="44"><span><b data-l="ja">QSO手帳</b><b data-l="en">QSO Field Book</b><small>Amateur radio logbook</small></span></a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="ja" aria-pressed="true">日本語</button><button type="button" data-set="en" aria-pressed="false">English</button></div>
+</div>
+<section class="panel">
+  <p class="eyebrow">Privacy</p>
+  <h1 data-l="ja">プライバシーポリシー</h1><h1 data-l="en">Privacy Policy</h1>
+  <div data-l="ja">
+<p>QSO手帳(以下「本アプリ」)は、利用者のプライバシーを大切にします。</p>
+<h3>1. 取り扱う情報</h3>
+<p>本アプリが扱う個人に関わる情報は、利用者が入力した「自分のコールサイン(複数可)」「自分の運用場所(都道府県・市郡区番号・緯度経度・グリッドロケータ・標高)」「使用する無線機・アンテナ・送信出力」「交信相手のコールサイン」「交信相手のオペレーター名」です。このほか、交信日時、周波数、モード、RSTレポート、都道府県、市郡区番号、州・地域、緯度経度、POTA/SOTA の番号、コンテストのナンバー、QSL のやり取りの有無、メモなどの交信記録を扱います。</p>
+<p>このほか、利用者が登録した場合に限り、受け取った QSL カードの写真、無線局免許状・無線従事者免許証の写真と記載内容(氏名・住所・生年月日・免許の番号・有効期間など)を扱います。</p>
+<h3>2. 保存場所</h3>
+<p>これらの情報は、利用者の端末の中だけに保存されます。写真と免許状・免許証の記載内容は、端末のロック中は読めないように保護して保存します。本アプリは、情報をインターネット上のサーバーへ送信しません。写真の文字の読み取りは端末内で行います。</p>
+<h3>3. 外部への送信・提供</h3>
+<p>本アプリは、情報を開発者や第三者へ送信・提供しません。広告、アクセス解析、ログイン機能はありません。読み上げ機能は端末内の音声合成を使い、通信しません。再免許のお知らせは端末内の通知機能を使います。カメラは、利用者が撮影を選んだときに限り使います。「資料」画面の公式サイトへのリンクは、利用者がタップしたときに限り Safari などのブラウザで開きます。</p>
+<h3>4. ファイルの書き出し</h3>
+<p>利用者が「ADIFで書き出し」を行った場合に限り、利用者が選んだ保存先(例:iCloud Drive)にファイルが作られます。その保存先での取り扱いは、各サービスの規約に従います。</p>
+<h3>5. 情報の削除</h3>
+<p>設定の「すべてのデータを削除」、またはアプリの削除により、端末内の情報を削除できます。</p>
+<h3>6. お問い合わせ</h3>
+<p class="mail"><span>メール</span> <code>qso_fieldbook@icloud.com</code></p>
+<p class="date">制定日:2026年11月28日</p>
+  </div>
+  <div data-l="en">
+<p>QSO Field Book (“the App”) respects your privacy.</p>
+<h3>1. Information handled</h3>
+<p>The personal information the App handles is what you enter: your callsign(s), your operating location (prefecture, city/county/ward number, latitude/longitude, grid locator, elevation), your radio, antenna and transmit power, the callsigns of stations you contact, and their operator names. The App also handles QSO records such as date and time, frequency, mode, RST reports, prefecture, city/county/ward numbers, state/region, latitude/longitude, POTA/SOTA references, contest numbers, QSL status and notes.</p>
+<p>Only if you add them, the App also handles photos of QSL cards you received, and photos and details of your radio station and operator licenses (name, address, date of birth, license numbers, validity and so on).</p>
+<h3>2. Where it is stored</h3>
+<p>This information is stored only on your device. Photos and license details are stored with protection so they cannot be read while the device is locked. The App does not send it to any server on the internet. Text in photos is recognized on the device.</p>
+<h3>3. Sending or sharing</h3>
+<p>The App does not send or provide information to the developer or any third party. There are no ads, analytics or logins. The speech feature uses the voice on your device and does not connect to the network. Renewal reminders use the device’s local notifications. The camera is used only when you choose to take a photo. Links to official websites on the Reference screen open in a browser such as Safari only when you tap them.</p>
+<h3>4. Exporting files</h3>
+<p>Only when you use “Export ADIF” is a file created in the location you choose (for example, iCloud Drive). Its handling there follows that service’s terms.</p>
+<h3>5. Deleting information</h3>
+<p>You can delete the information on your device with “Delete all data” in Settings or by deleting the App.</p>
+<h3>6. Contact</h3>
+<p class="mail"><span>Email</span> <code>qso_fieldbook@icloud.com</code></p>
+<p class="date">Effective date: November 28, 2026</p>
+  </div>
+</section>
+
+<footer>
+  <nav class="links"><span data-l="ja"><a href="index.html">サポート・お問い合わせ</a></span><span data-l="en"><a href="index.html">Support &amp; contact</a></span></nav>
+  <p data-l="ja">QSO手帳は個人が開発したアプリです。POTA・SOTA・eQSL・LoTW・JARL などの公式アプリではなく、各団体とは関係ありません。</p>
+  <p data-l="en">QSO Field Book is an independently developed app. It is not an official app of POTA, SOTA, eQSL, LoTW, JARL or any other organization, and is not affiliated with them.</p>
+</footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  function set(l) {
+    root.dataset.lang = l; root.lang = l;
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === l)); });
+    document.title = l === "en" ? root.dataset.titleEn : root.dataset.titleJa;
+  }
+  var h = location.hash.replace("#", "");
+  set(h === "en" || h === "ja" ? h : ((navigator.language || "ja").toLowerCase().indexOf("ja") === 0 ? "ja" : "en"));
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.set); }); });
+  document.querySelectorAll(".copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var done = function () { var t = b.textContent; b.textContent = b.dataset.done; setTimeout(function () { b.textContent = t; }, 1600); };
+      var sel = function () { var c = document.querySelector(".mail code"); var r = document.createRange(); r.selectNodeContents(c); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+      try { navigator.clipboard.writeText(b.dataset.copy).then(done, sel); } catch (e) { sel(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
