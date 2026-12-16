@@ -1,85 +1,180 @@
 <!doctype html>
-<html lang="ja" data-title-ja="QSO手帳 プライバシーポリシー" data-title-en="QSO Field Book Privacy Policy">
+<html lang="ja" data-title-ja="プライバシーポリシー | QSO手帳" data-title-en="Privacy Policy | QSO Field Book">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>QSO手帳 プライバシーポリシー</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="QSO手帳 / QSO Field Book">
+<title>プライバシーポリシー | QSO手帳</title>
+<meta name="description" content="QSO手帳のプライバシーポリシー。">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="canonical" href="https://qsofieldbook.github.io/qsofieldbook/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QSO手帳 / QSO Field Book">
+<meta property="og:title" content="プライバシーポリシー | QSO手帳">
+<meta property="og:description" content="QSO手帳のプライバシーポリシー。">
+<meta property="og:url" content="https://qsofieldbook.github.io/qsofieldbook/privacy.html">
+<meta property="og:image" content="https://qsofieldbook.github.io/qsofieldbook/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6842359957">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap">
 <style>
 :root {
-  /* 方眼の上に置いた計器パネル:アプリと同じオリーブドラブと面取りの枠 */
-  --bg: #eef0e6; --panel: #fbfcf7; --ink: #1d2116; --muted: #5d6450; --line: #c9cfb8;
-  --accent: #6b7c2c; --accent-ink: #f6f8ee; --grid: rgba(107,124,44,.07);
-  --display: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --body: "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif;
-  color-scheme: light;
+  --bg: #070707; --panel: #121110; --panel2: #1a1815; --ink: #f0e8dc; --muted: #a2988c; --line: rgba(240,232,220,.14);
+  --accent: #d9782a; --accent-soft: rgba(217,120,42,.14); --grid: rgba(240,232,220,.035);
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --serif: "Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif;
+  --sans: "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif;
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0d0f0a; --panel: #171a12; --ink: #e8ecdc; --muted: #9aa287; --line: #333a26;
-  --accent: #9fb24a; --accent-ink: #0d0f0a; --grid: rgba(159,178,74,.06); color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #0d0f0a; --panel: #171a12; --ink: #e8ecdc; --muted: #9aa287; --line: #333a26;
-  --accent: #9fb24a; --accent-ink: #0d0f0a; --grid: rgba(159,178,74,.06); color-scheme: dark }
 * { box-sizing: border-box }
-body {
-  margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.8 var(--body);
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.85 var(--sans);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-.wrap { max-width: 760px; margin: 0 auto; padding-block: 32px 64px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  display: grid; gap: 24px }
-.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
-.brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none }
-.brand img { width: 44px; height: 44px; border-radius: 10px }
-.brand b { font: 700 18px/1.2 var(--display); letter-spacing: .02em }
-.brand small { display: block; font: 500 11px/1.4 var(--display); color: var(--muted); letter-spacing: .12em; text-transform: uppercase }
-.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--panel) }
-.lang button { font: 600 13px/1 var(--display); border: 0; background: none; color: var(--muted); padding: 8px 14px; border-radius: 999px; cursor: pointer }
-.lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink) }
-.lang button:focus-visible, a:focus-visible, .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
-.panel { position: relative; background: var(--panel); border: 1px solid var(--line); padding: 24px;
-  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px) }
-.eyebrow { font: 600 11px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px }
-h1 { font: 700 clamp(26px, 5vw, 34px)/1.25 var(--body); margin: 0 0 8px; text-wrap: balance }
-h2 { font: 700 20px/1.4 var(--body); margin: 0 0 12px; text-wrap: balance }
-h3 { font: 700 16px/1.5 var(--body); margin: 20px 0 4px }
-p { margin: 0 0 12px } p:last-child { margin-bottom: 0 }
-.lead { color: var(--muted); max-width: 60ch }
-.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
-code { font: 600 15px/1.4 var(--display); background: var(--bg); border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px; word-break: break-all; user-select: all }
-.copy { font: 600 13px/1 var(--display); border: 1px solid var(--accent); color: var(--accent); background: none; padding: 9px 14px; border-radius: 6px; cursor: pointer }
-.note { font-size: 14px; color: var(--muted) }
-dl { margin: 0; display: grid; gap: 0 }
-dt { font-weight: 700; padding-top: 16px; border-top: 1px solid var(--line) }
-dt:first-child { border-top: 0; padding-top: 0 }
-dd { margin: 4px 0 16px; color: var(--ink) }
-dd:last-child { margin-bottom: 0 }
-.date { font: 500 14px/1.6 var(--display); color: var(--muted); margin-top: 20px }
-nav.links { display: flex; gap: 8px 20px; flex-wrap: wrap; font-size: 14px }
+  background-size: 32px 32px; -webkit-font-smoothing: antialiased }
+img { max-width: 100%; height: auto; display: block }
 a { color: var(--accent); text-underline-offset: 3px }
-footer { font-size: 13px; color: var(--muted) }
-[data-l="en"] { display: none }
-:root[data-lang="en"] [data-l="en"] { display: revert }
-:root[data-lang="en"] [data-l="ja"] { display: none }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)) }
+.narrow { max-width: 780px }
+
+/* 上の帯 */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(7,7,7,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line) }
+.top .wrap { display: flex; align-items: center; gap: 12px 24px; min-height: 64px; flex-wrap: wrap; padding-block: 8px }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; margin-right: auto }
+.brand img { width: 36px; height: 36px; border-radius: 8px }
+.brand b { font: 700 17px/1.1 var(--serif); letter-spacing: .02em }
+.brand small { display: block; font: 500 10px/1.4 var(--mono); color: var(--muted); letter-spacing: .16em; text-transform: uppercase }
+nav.menu { display: flex; gap: 4px 18px; flex-wrap: wrap; font: 600 13px/1 var(--sans) }
+nav.menu a { color: var(--ink); text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent }
+nav.menu a:hover, nav.menu a[aria-current="page"] { border-color: var(--accent) }
+@media (max-width: 400px) { nav.menu { gap: 4px 12px; font-size: 12.5px } }
+@media (max-width: 700px) { .top { position: static } }
+h1, h2, h3 { word-break: auto-phrase; text-wrap: balance }
+.ph { display: inline-block }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px }
+.lang button { font: 600 12px/1 var(--mono); border: 0; background: none; color: var(--muted); padding: 8px 12px; border-radius: 999px; cursor: pointer }
+.lang button[aria-pressed="true"] { background: var(--accent); color: #0b0906 }
+
+/* 共通の部品 */
+.label { font: 600 11px/1.2 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; display: flex; align-items: center; gap: 10px }
+.label::before { content: ""; width: 36px; height: 8px; background: repeating-linear-gradient(135deg, var(--accent) 0 4px, transparent 4px 8px) }
+h1, h2, h3 { text-wrap: balance }
+h1 { font: 700 clamp(34px, 6.4vw, 64px)/1.18 var(--serif); margin: 0 0 18px; letter-spacing: .01em }
+h2 { font: 700 clamp(26px, 4vw, 38px)/1.3 var(--serif); margin: 0 0 16px }
+h3 { font: 700 19px/1.5 var(--sans); margin: 0 0 8px }
+p { margin: 0 0 14px } p:last-child { margin-bottom: 0 }
+.lead { color: var(--muted); font-size: 17px; max-width: 62ch }
+section { padding-block: 72px; border-top: 1px solid var(--line) }
+section:first-of-type { border-top: 0 }
+.btn { display: inline-flex; align-items: center; gap: 10px; font: 700 15px/1 var(--sans); text-decoration: none; padding: 15px 22px; border-radius: 6px; border: 1px solid var(--accent) }
+.btn.primary { background: var(--accent); color: #0b0906 }
+.btn.ghost { color: var(--ink); border-color: var(--line) }
+.btn.ghost:hover { border-color: var(--accent) }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none }
+.tags li { font: 600 12px/1 var(--mono); letter-spacing: .06em; border: 1px solid var(--line); padding: 8px 10px; color: var(--muted) }
+.panel { background: var(--panel); border: 1px solid var(--line); padding: 28px; position: relative;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px) }
+
+/* スクショ:四隅にかぎ括弧 */
+.shot { margin: 0; position: relative; padding: 10px }
+.shot img { border-radius: 14px; border: 1px solid var(--line) }
+.shot::before, .shot::after { content: ""; position: absolute; width: 22px; height: 22px; border: 2px solid var(--accent) }
+.shot::before { left: 0; top: 0; border-right: 0; border-bottom: 0 }
+.shot::after { right: 0; bottom: 0; border-left: 0; border-top: 0 }
+
+/* トップの見出し */
+.hero { padding-block: 56px 72px }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center }
+.hero .icon { width: 84px; height: 84px; border-radius: 18px; margin-bottom: 22px; border: 1px solid var(--line) }
+.hero .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start }
+.hero .shots .shot:nth-child(2) { margin-top: 56px }
+@media (max-width: 820px) { .hero .wrap { grid-template-columns: 1fr } .hero .shots { max-width: 420px } }
+
+/* 予告編 */
+.video { display: block; position: relative; border: 1px solid var(--line); overflow: hidden; border-radius: 6px }
+.video img { width: 100%; transition: transform .4s }
+.video:hover img { transform: scale(1.02) }
+.video .play { position: absolute; inset: 0; display: grid; place-items: center }
+.video .play span { width: 84px; height: 84px; border-radius: 50%; background: rgba(7,7,7,.72); border: 2px solid var(--accent); display: grid; place-items: center }
+.video .play span::after { content: ""; border-left: 24px solid var(--accent); border-top: 15px solid transparent; border-bottom: 15px solid transparent; margin-left: 6px }
+
+/* 4 つの柱 */
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px }
+@media (max-width: 1000px) { .pillars { grid-template-columns: repeat(2, 1fr) } }
+@media (max-width: 560px) { .pillars { grid-template-columns: 1fr } }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px }
+@media (max-width: 900px) { .trio { grid-template-columns: 1fr } }
+.pillars .panel b { font: 700 13px/1 var(--mono); color: var(--accent); letter-spacing: .14em; display: block; margin-bottom: 12px }
+.pillars ul { margin: 0; padding-left: 1.1em; color: var(--muted); font-size: 15px }
+
+/* スクショの並び(横に流す) */
+.gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 260px); gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 2px 18px; margin-top: 32px }
+.gallery article { scroll-snap-align: start }
+.gallery .num { font: 600 11px/1 var(--mono); color: var(--accent); letter-spacing: .16em; margin: 12px 0 6px }
+.gallery h3 { font-size: 16px; margin-bottom: 4px }
+.gallery p { font-size: 14px; color: var(--muted) }
+
+/* 記事のカード */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 32px }
+.card { display: block; color: inherit; text-decoration: none; transition: border-color .2s }
+.card:hover { border-color: var(--accent) }
+.card .kind { font: 600 11px/1 var(--mono); color: var(--accent); letter-spacing: .16em; text-transform: uppercase }
+.card h3 { margin: 12px 0 8px; font: 700 20px/1.45 var(--serif) }
+.card p { color: var(--muted); font-size: 15px }
+
+/* 記事 */
+.article h1 { font-size: clamp(30px, 5vw, 46px) }
+.article h2 { font: 700 24px/1.45 var(--serif); margin: 48px 0 14px; padding-top: 22px; border-top: 1px solid var(--line) }
+.article ul { padding-left: 1.2em } .article li { margin-bottom: 6px }
+.article .with-shot { display: grid; grid-template-columns: 1fr 260px; gap: 36px; align-items: start }
+.article .with-shot .shot { position: sticky; top: 96px }
+@media (max-width: 760px) { .article .with-shot { grid-template-columns: 1fr } .article .with-shot .shot { position: static; max-width: 280px } }
+.callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 14px 18px; margin: 20px 0; font-size: 15px }
+.next { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px }
+
+/* 更新履歴 */
+.release { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding-block: 32px; border-top: 1px solid var(--line) }
+.release .ver { font: 700 30px/1 var(--mono); color: var(--accent) }
+.release h3 { margin-top: 18px } .release h3:first-child { margin-top: 0 }
+.release ul { margin: 0; padding-left: 1.1em; color: var(--ink) }
+.release li { margin-bottom: 4px }
+@media (max-width: 640px) { .release { grid-template-columns: 1fr; gap: 10px } }
+
+/* サポート */
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
+code { font: 600 15px/1.4 var(--mono); background: var(--panel2); border: 1px solid var(--line); padding: 7px 11px; border-radius: 6px; word-break: break-all; user-select: all }
+.copy { font: 600 13px/1 var(--mono); border: 1px solid var(--accent); color: var(--accent); background: none; padding: 10px 14px; border-radius: 6px; cursor: pointer }
+dl { margin: 0 } dt { font-weight: 700; padding-top: 18px; border-top: 1px solid var(--line) } dt:first-child { border-top: 0; padding-top: 0 }
+dd { margin: 6px 0 18px; color: var(--muted) } dd:last-child { margin-bottom: 0 }
+.policy h3 { font-size: 17px; margin: 26px 0 6px } .policy .date { font: 500 14px/1.6 var(--mono); color: var(--muted); margin-top: 24px }
+.policy .mail span { font-weight: 700 }
+.note { font-size: 14px; color: var(--muted) }
+.cta { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center }
+@media (max-width: 700px) { .cta { grid-template-columns: 1fr } }
+
+footer { border-top: 1px solid var(--line); padding-block: 40px 56px; font-size: 13px; color: var(--muted) }
+footer nav { display: flex; gap: 8px 22px; flex-wrap: wrap; margin-bottom: 18px; font-size: 14px }
+footer nav a { color: var(--ink); text-decoration: none } footer nav a:hover { color: var(--accent) }
+
+:root:not([data-lang="en"]) [data-l="en"] { display: none !important }
+:root[data-lang="en"] [data-l="ja"] { display: none !important }
+:root[data-lang="en"] h1, :root[data-lang="en"] h2 { letter-spacing: 0 }
 </style>
 </head>
 <body>
-
-<div class="wrap">
-
-<div class="bar">
-  <a class="brand" href="index.html"><img src="icon.png" alt="" width="44" height="44"><span><b data-l="ja">QSO手帳</b><b data-l="en">QSO Field Book</b><small>Amateur radio logbook</small></span></a>
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="ja" aria-pressed="true">日本語</button><button type="button" data-set="en" aria-pressed="false">English</button></div>
-</div>
-<section class="panel">
-  <p class="eyebrow">Privacy</p>
-  <h1 data-l="ja">プライバシーポリシー</h1><h1 data-l="en">Privacy Policy</h1>
-  <div data-l="ja">
-<p>QSO手帳(以下「本アプリ」)は、利用者のプライバシーを大切にします。</p>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/icon.png" alt="" width="36" height="36"><span><span data-l="ja"><b>QSO手帳</b></span><span data-l="en"><b>QSO Field Book</b></span><small>Amateur radio logbook</small></span></a>
+  <nav class="menu" aria-label="Menu"><a href="index.html"><span data-l="ja">トップ</span><span data-l="en">Home</span></a><a href="index.html#features"><span data-l="ja">機能</span><span data-l="en">Features</span></a><a href="guide.html"><span data-l="ja">使い方</span><span data-l="en">Guides</span></a><a href="changelog.html"><span data-l="ja">更新履歴</span><span data-l="en">What’s new</span></a><a href="support.html"><span data-l="ja">サポート</span><span data-l="en">Support</span></a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="ja" aria-pressed="true">日本語</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+</div></header>
+<main>
+<section><div class="wrap narrow policy">
+<p class="label">Privacy</p>
+<h1><span data-l="ja">プライバシーポリシー</span><span data-l="en">Privacy Policy</span></h1>
+<div class="panel"><div data-l="ja"><p>QSO手帳(以下「本アプリ」)は、利用者のプライバシーを大切にします。</p>
 <h3>1. 取り扱う情報</h3>
 <p>本アプリが扱う個人に関わる情報は、利用者が入力した「自分のコールサイン(複数可)」「自分の運用場所(都道府県・市郡区番号・緯度経度・グリッドロケータ・標高)」「使用する無線機・アンテナ・送信出力」「交信相手のコールサイン」「交信相手のオペレーター名」です。このほか、交信日時、周波数、モード、RSTレポート、都道府県、市郡区番号、州・地域、緯度経度、POTA/SOTA の番号、コンテストのナンバー、QSL のやり取りの有無、メモなどの交信記録を扱います。</p>
 <p>このほか、利用者が登録した場合に限り、受け取った QSL カードの写真、無線局免許状・無線従事者免許証の写真と記載内容(氏名・住所・生年月日・免許の番号・有効期間など)を扱います。</p>
@@ -94,10 +189,7 @@ footer { font-size: 13px; color: var(--muted) }
 <p>「シャック」の「すべてのデータを削除」、またはアプリの削除により、端末内の情報を削除できます。</p>
 <h3>6. お問い合わせ</h3>
 <p class="mail"><span>メール</span> <code>sat_dynamic@icloud.com</code></p>
-<p class="date">制定日:2026年11月28日(改定:2026年12月16日)</p>
-  </div>
-  <div data-l="en">
-<p>QSO Field Book (“the App”) respects your privacy.</p>
+<p class="date">制定日:2026年11月28日(改定:2026年12月16日)</p></div><div data-l="en"><p>QSO Field Book (“the App”) respects your privacy.</p>
 <h3>1. Information handled</h3>
 <p>The personal information the App handles is what you enter: your callsign(s), your operating location (prefecture, city/county/ward number, latitude/longitude, grid locator, elevation), your radio, antenna and transmit power, the callsigns of stations you contact, and their operator names. The App also handles QSO records such as date and time, frequency, mode, RST reports, prefecture, city/county/ward numbers, state/region, latitude/longitude, POTA/SOTA references, contest numbers, QSL status and notes.</p>
 <p>Only if you add them, the App also handles photos of QSL cards you received, and photos and details of your radio station and operator licenses (name, address, date of birth, license numbers, validity and so on).</p>
@@ -112,27 +204,29 @@ footer { font-size: 13px; color: var(--muted) }
 <p>You can delete the information on your device with “Delete all data” in Shack or by deleting the App.</p>
 <h3>6. Contact</h3>
 <p class="mail"><span>Email</span> <code>sat_dynamic@icloud.com</code></p>
-<p class="date">Effective date: November 28, 2026 (revised December 16, 2026)</p>
-  </div>
-</section>
+<p class="date">Effective date: November 28, 2026 (revised December 16, 2026)</p></div></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <nav><a href="guide.html"><span data-l="ja">使い方</span><span data-l="en">Guides</span></a><a href="changelog.html"><span data-l="ja">更新履歴</span><span data-l="en">What’s new</span></a><a href="support.html"><span data-l="ja">サポート</span><span data-l="en">Support</span></a><a href="privacy.html"><span data-l="ja">プライバシーポリシー</span><span data-l="en">Privacy Policy</span></a><a href="https://apps.apple.com/jp/app/id6842359957" data-l="ja">App Store</a><a href="https://apps.apple.com/app/id6842359957" data-l="en">App Store</a></nav>
+  <p data-l="ja">QSO手帳は個人が開発したアプリです。POTA・SOTA・eQSL・LoTW・JARL などの公式アプリではなく、各団体とは関係ありません。アワード・バッジ・階級・認定証は、このアプリの中だけの記念・目安です。</p>
+  <p data-l="en">QSO Field Book is an independently developed app. It is not an official app of POTA, SOTA, eQSL, LoTW, JARL or any other organization, and is not affiliated with them. Awards, badges, ranks and certificates are keepsakes within this app only.</p>
+  <p>App Store は Apple Inc. のサービスマークです。 / App Store is a service mark of Apple Inc.</p>
+</div></footer>
 
-<footer>
-  <nav class="links"><span data-l="ja"><a href="index.html">サポート・お問い合わせ</a></span><span data-l="en"><a href="index.html">Support &amp; contact</a></span></nav>
-  <p data-l="ja">QSO手帳は個人が開発したアプリです。POTA・SOTA・eQSL・LoTW・JARL などの公式アプリではなく、各団体とは関係ありません。</p>
-  <p data-l="en">QSO Field Book is an independently developed app. It is not an official app of POTA, SOTA, eQSL, LoTW, JARL or any other organization, and is not affiliated with them.</p>
-</footer>
-</div>
 <script>
 (function () {
-  var root = document.documentElement;
-  function set(l) {
+  var root = document.documentElement, KEY = "qfb-lang";
+  function set(l, save) {
     root.dataset.lang = l; root.lang = l;
     document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === l)); });
     document.title = l === "en" ? root.dataset.titleEn : root.dataset.titleJa;
+    if (save) { try { localStorage.setItem(KEY, l); } catch (e) {} }
   }
-  var h = location.hash.replace("#", "");
-  set(h === "en" || h === "ja" ? h : ((navigator.language || "ja").toLowerCase().indexOf("ja") === 0 ? "ja" : "en"));
-  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.set); }); });
+  var q = (location.search.match(/lang=(ja|en)/) || [])[1] || location.hash.replace("#", ""), saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  set(q === "en" || q === "ja" ? q : (saved || ((navigator.language || "ja").toLowerCase().indexOf("ja") === 0 ? "ja" : "en")), false);
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.set, true); }); });
   document.querySelectorAll(".copy").forEach(function (b) {
     b.addEventListener("click", function () {
       var done = function () { var t = b.textContent; b.textContent = b.dataset.done; setTimeout(function () { b.textContent = t; }, 1600); };
@@ -140,7 +234,33 @@ footer { font-size: 13px; color: var(--muted) }
       try { navigator.clipboard.writeText(b.dataset.copy).then(done, sel); } catch (e) { sel(); }
     });
   });
+  // 日本語の見出しを言葉の切れ目で折り返す(auto-phrase が使えない Safari などのため。使えるブラウザでも害はない)。
+  // 句読点・中黒・ダッシュ・空白のあと、漢字・カタカナ・英数字・」に続く助詞のあとで区切り、区切った塊の中では折り返さない
+  {
+    var cut = /([、。・―\s]+|(?:[^ぁ-ゟ\s][をがはにでとへのも](?=.)))/g;
+    document.querySelectorAll("h1, h2, h3").forEach(function (h) {
+      var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [], n;
+      while ((n = w.nextNode())) nodes.push(n);
+      nodes.forEach(function (t) {
+        var s = t.nodeValue, parts = [], last = 0;
+        if (!/[\u3040-\u30ff\u4e00-\u9fff]/.test(s)) return;
+        s.replace(cut, function (m, g, i) { parts.push(s.slice(last, i + m.length)); last = i + m.length; return m; });
+        parts.push(s.slice(last));
+        parts = parts.filter(function (p) { return p; });
+        if (parts.length < 2) return;
+        var f = document.createDocumentFragment();
+        parts.forEach(function (p) {
+          var m = p.match(/^(\s*)([\s\S]*?)(\s*)$/);
+          if (m[1]) f.appendChild(document.createTextNode(m[1]));
+          if (m[2]) { var e = document.createElement("span"); e.className = "ph"; e.textContent = m[2]; f.appendChild(e); }
+          if (m[3]) f.appendChild(document.createTextNode(m[3]));
+        });
+        t.parentNode.replaceChild(f, t);
+      });
+    });
+  }
 })();
 </script>
+
 </body>
 </html>

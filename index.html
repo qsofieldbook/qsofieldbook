@@ -1,126 +1,259 @@
 <!doctype html>
-<html lang="ja" data-title-ja="QSO手帳 サポート" data-title-en="QSO Field Book Support">
+<html lang="ja" data-title-ja="QSO手帳 ― 交信するほど、強くなるハムログ" data-title-en="QSO Field Book ― the ham radio log that levels up with every QSO">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>QSO手帳 サポート</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="QSO手帳 / QSO Field Book">
+<title>QSO手帳 ― 交信するほど、強くなるハムログ</title>
+<meta name="description" content="アマチュア無線のログ帳アプリ「QSO手帳」。交信するたびに経験値がたまり、地図が塗られ、認定証が集まる。iPhone・iPad、買い切り・広告なし・ログイン不要。">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="canonical" href="https://qsofieldbook.github.io/qsofieldbook/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QSO手帳 / QSO Field Book">
+<meta property="og:title" content="QSO手帳 ― 交信するほど、強くなるハムログ">
+<meta property="og:description" content="アマチュア無線のログ帳アプリ「QSO手帳」。交信するたびに経験値がたまり、地図が塗られ、認定証が集まる。iPhone・iPad、買い切り・広告なし・ログイン不要。">
+<meta property="og:url" content="https://qsofieldbook.github.io/qsofieldbook/">
+<meta property="og:image" content="https://qsofieldbook.github.io/qsofieldbook/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6842359957">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap">
 <style>
 :root {
-  /* 方眼の上に置いた計器パネル:アプリと同じオリーブドラブと面取りの枠 */
-  --bg: #eef0e6; --panel: #fbfcf7; --ink: #1d2116; --muted: #5d6450; --line: #c9cfb8;
-  --accent: #6b7c2c; --accent-ink: #f6f8ee; --grid: rgba(107,124,44,.07);
-  --display: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --body: "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif;
-  color-scheme: light;
+  --bg: #070707; --panel: #121110; --panel2: #1a1815; --ink: #f0e8dc; --muted: #a2988c; --line: rgba(240,232,220,.14);
+  --accent: #d9782a; --accent-soft: rgba(217,120,42,.14); --grid: rgba(240,232,220,.035);
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --serif: "Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif;
+  --sans: "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif;
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0d0f0a; --panel: #171a12; --ink: #e8ecdc; --muted: #9aa287; --line: #333a26;
-  --accent: #9fb24a; --accent-ink: #0d0f0a; --grid: rgba(159,178,74,.06); color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #0d0f0a; --panel: #171a12; --ink: #e8ecdc; --muted: #9aa287; --line: #333a26;
-  --accent: #9fb24a; --accent-ink: #0d0f0a; --grid: rgba(159,178,74,.06); color-scheme: dark }
 * { box-sizing: border-box }
-body {
-  margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.8 var(--body);
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.85 var(--sans);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-.wrap { max-width: 760px; margin: 0 auto; padding-block: 32px 64px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  display: grid; gap: 24px }
-.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
-.brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none }
-.brand img { width: 44px; height: 44px; border-radius: 10px }
-.brand b { font: 700 18px/1.2 var(--display); letter-spacing: .02em }
-.brand small { display: block; font: 500 11px/1.4 var(--display); color: var(--muted); letter-spacing: .12em; text-transform: uppercase }
-.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--panel) }
-.lang button { font: 600 13px/1 var(--display); border: 0; background: none; color: var(--muted); padding: 8px 14px; border-radius: 999px; cursor: pointer }
-.lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink) }
-.lang button:focus-visible, a:focus-visible, .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
-.panel { position: relative; background: var(--panel); border: 1px solid var(--line); padding: 24px;
-  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px) }
-.eyebrow { font: 600 11px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px }
-h1 { font: 700 clamp(26px, 5vw, 34px)/1.25 var(--body); margin: 0 0 8px; text-wrap: balance }
-h2 { font: 700 20px/1.4 var(--body); margin: 0 0 12px; text-wrap: balance }
-h3 { font: 700 16px/1.5 var(--body); margin: 20px 0 4px }
-p { margin: 0 0 12px } p:last-child { margin-bottom: 0 }
-.lead { color: var(--muted); max-width: 60ch }
-.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
-code { font: 600 15px/1.4 var(--display); background: var(--bg); border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px; word-break: break-all; user-select: all }
-.copy { font: 600 13px/1 var(--display); border: 1px solid var(--accent); color: var(--accent); background: none; padding: 9px 14px; border-radius: 6px; cursor: pointer }
-.note { font-size: 14px; color: var(--muted) }
-dl { margin: 0; display: grid; gap: 0 }
-dt { font-weight: 700; padding-top: 16px; border-top: 1px solid var(--line) }
-dt:first-child { border-top: 0; padding-top: 0 }
-dd { margin: 4px 0 16px; color: var(--ink) }
-dd:last-child { margin-bottom: 0 }
-.date { font: 500 14px/1.6 var(--display); color: var(--muted); margin-top: 20px }
-nav.links { display: flex; gap: 8px 20px; flex-wrap: wrap; font-size: 14px }
+  background-size: 32px 32px; -webkit-font-smoothing: antialiased }
+img { max-width: 100%; height: auto; display: block }
 a { color: var(--accent); text-underline-offset: 3px }
-footer { font-size: 13px; color: var(--muted) }
-[data-l="en"] { display: none }
-:root[data-lang="en"] [data-l="en"] { display: revert }
-:root[data-lang="en"] [data-l="ja"] { display: none }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)) }
+.narrow { max-width: 780px }
+
+/* 上の帯 */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(7,7,7,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line) }
+.top .wrap { display: flex; align-items: center; gap: 12px 24px; min-height: 64px; flex-wrap: wrap; padding-block: 8px }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; margin-right: auto }
+.brand img { width: 36px; height: 36px; border-radius: 8px }
+.brand b { font: 700 17px/1.1 var(--serif); letter-spacing: .02em }
+.brand small { display: block; font: 500 10px/1.4 var(--mono); color: var(--muted); letter-spacing: .16em; text-transform: uppercase }
+nav.menu { display: flex; gap: 4px 18px; flex-wrap: wrap; font: 600 13px/1 var(--sans) }
+nav.menu a { color: var(--ink); text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent }
+nav.menu a:hover, nav.menu a[aria-current="page"] { border-color: var(--accent) }
+@media (max-width: 400px) { nav.menu { gap: 4px 12px; font-size: 12.5px } }
+@media (max-width: 700px) { .top { position: static } }
+h1, h2, h3 { word-break: auto-phrase; text-wrap: balance }
+.ph { display: inline-block }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px }
+.lang button { font: 600 12px/1 var(--mono); border: 0; background: none; color: var(--muted); padding: 8px 12px; border-radius: 999px; cursor: pointer }
+.lang button[aria-pressed="true"] { background: var(--accent); color: #0b0906 }
+
+/* 共通の部品 */
+.label { font: 600 11px/1.2 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; display: flex; align-items: center; gap: 10px }
+.label::before { content: ""; width: 36px; height: 8px; background: repeating-linear-gradient(135deg, var(--accent) 0 4px, transparent 4px 8px) }
+h1, h2, h3 { text-wrap: balance }
+h1 { font: 700 clamp(34px, 6.4vw, 64px)/1.18 var(--serif); margin: 0 0 18px; letter-spacing: .01em }
+h2 { font: 700 clamp(26px, 4vw, 38px)/1.3 var(--serif); margin: 0 0 16px }
+h3 { font: 700 19px/1.5 var(--sans); margin: 0 0 8px }
+p { margin: 0 0 14px } p:last-child { margin-bottom: 0 }
+.lead { color: var(--muted); font-size: 17px; max-width: 62ch }
+section { padding-block: 72px; border-top: 1px solid var(--line) }
+section:first-of-type { border-top: 0 }
+.btn { display: inline-flex; align-items: center; gap: 10px; font: 700 15px/1 var(--sans); text-decoration: none; padding: 15px 22px; border-radius: 6px; border: 1px solid var(--accent) }
+.btn.primary { background: var(--accent); color: #0b0906 }
+.btn.ghost { color: var(--ink); border-color: var(--line) }
+.btn.ghost:hover { border-color: var(--accent) }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none }
+.tags li { font: 600 12px/1 var(--mono); letter-spacing: .06em; border: 1px solid var(--line); padding: 8px 10px; color: var(--muted) }
+.panel { background: var(--panel); border: 1px solid var(--line); padding: 28px; position: relative;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px) }
+
+/* スクショ:四隅にかぎ括弧 */
+.shot { margin: 0; position: relative; padding: 10px }
+.shot img { border-radius: 14px; border: 1px solid var(--line) }
+.shot::before, .shot::after { content: ""; position: absolute; width: 22px; height: 22px; border: 2px solid var(--accent) }
+.shot::before { left: 0; top: 0; border-right: 0; border-bottom: 0 }
+.shot::after { right: 0; bottom: 0; border-left: 0; border-top: 0 }
+
+/* トップの見出し */
+.hero { padding-block: 56px 72px }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center }
+.hero .icon { width: 84px; height: 84px; border-radius: 18px; margin-bottom: 22px; border: 1px solid var(--line) }
+.hero .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start }
+.hero .shots .shot:nth-child(2) { margin-top: 56px }
+@media (max-width: 820px) { .hero .wrap { grid-template-columns: 1fr } .hero .shots { max-width: 420px } }
+
+/* 予告編 */
+.video { display: block; position: relative; border: 1px solid var(--line); overflow: hidden; border-radius: 6px }
+.video img { width: 100%; transition: transform .4s }
+.video:hover img { transform: scale(1.02) }
+.video .play { position: absolute; inset: 0; display: grid; place-items: center }
+.video .play span { width: 84px; height: 84px; border-radius: 50%; background: rgba(7,7,7,.72); border: 2px solid var(--accent); display: grid; place-items: center }
+.video .play span::after { content: ""; border-left: 24px solid var(--accent); border-top: 15px solid transparent; border-bottom: 15px solid transparent; margin-left: 6px }
+
+/* 4 つの柱 */
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px }
+@media (max-width: 1000px) { .pillars { grid-template-columns: repeat(2, 1fr) } }
+@media (max-width: 560px) { .pillars { grid-template-columns: 1fr } }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px }
+@media (max-width: 900px) { .trio { grid-template-columns: 1fr } }
+.pillars .panel b { font: 700 13px/1 var(--mono); color: var(--accent); letter-spacing: .14em; display: block; margin-bottom: 12px }
+.pillars ul { margin: 0; padding-left: 1.1em; color: var(--muted); font-size: 15px }
+
+/* スクショの並び(横に流す) */
+.gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 260px); gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 2px 18px; margin-top: 32px }
+.gallery article { scroll-snap-align: start }
+.gallery .num { font: 600 11px/1 var(--mono); color: var(--accent); letter-spacing: .16em; margin: 12px 0 6px }
+.gallery h3 { font-size: 16px; margin-bottom: 4px }
+.gallery p { font-size: 14px; color: var(--muted) }
+
+/* 記事のカード */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 32px }
+.card { display: block; color: inherit; text-decoration: none; transition: border-color .2s }
+.card:hover { border-color: var(--accent) }
+.card .kind { font: 600 11px/1 var(--mono); color: var(--accent); letter-spacing: .16em; text-transform: uppercase }
+.card h3 { margin: 12px 0 8px; font: 700 20px/1.45 var(--serif) }
+.card p { color: var(--muted); font-size: 15px }
+
+/* 記事 */
+.article h1 { font-size: clamp(30px, 5vw, 46px) }
+.article h2 { font: 700 24px/1.45 var(--serif); margin: 48px 0 14px; padding-top: 22px; border-top: 1px solid var(--line) }
+.article ul { padding-left: 1.2em } .article li { margin-bottom: 6px }
+.article .with-shot { display: grid; grid-template-columns: 1fr 260px; gap: 36px; align-items: start }
+.article .with-shot .shot { position: sticky; top: 96px }
+@media (max-width: 760px) { .article .with-shot { grid-template-columns: 1fr } .article .with-shot .shot { position: static; max-width: 280px } }
+.callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 14px 18px; margin: 20px 0; font-size: 15px }
+.next { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px }
+
+/* 更新履歴 */
+.release { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding-block: 32px; border-top: 1px solid var(--line) }
+.release .ver { font: 700 30px/1 var(--mono); color: var(--accent) }
+.release h3 { margin-top: 18px } .release h3:first-child { margin-top: 0 }
+.release ul { margin: 0; padding-left: 1.1em; color: var(--ink) }
+.release li { margin-bottom: 4px }
+@media (max-width: 640px) { .release { grid-template-columns: 1fr; gap: 10px } }
+
+/* サポート */
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
+code { font: 600 15px/1.4 var(--mono); background: var(--panel2); border: 1px solid var(--line); padding: 7px 11px; border-radius: 6px; word-break: break-all; user-select: all }
+.copy { font: 600 13px/1 var(--mono); border: 1px solid var(--accent); color: var(--accent); background: none; padding: 10px 14px; border-radius: 6px; cursor: pointer }
+dl { margin: 0 } dt { font-weight: 700; padding-top: 18px; border-top: 1px solid var(--line) } dt:first-child { border-top: 0; padding-top: 0 }
+dd { margin: 6px 0 18px; color: var(--muted) } dd:last-child { margin-bottom: 0 }
+.policy h3 { font-size: 17px; margin: 26px 0 6px } .policy .date { font: 500 14px/1.6 var(--mono); color: var(--muted); margin-top: 24px }
+.policy .mail span { font-weight: 700 }
+.note { font-size: 14px; color: var(--muted) }
+.cta { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center }
+@media (max-width: 700px) { .cta { grid-template-columns: 1fr } }
+
+footer { border-top: 1px solid var(--line); padding-block: 40px 56px; font-size: 13px; color: var(--muted) }
+footer nav { display: flex; gap: 8px 22px; flex-wrap: wrap; margin-bottom: 18px; font-size: 14px }
+footer nav a { color: var(--ink); text-decoration: none } footer nav a:hover { color: var(--accent) }
+
+:root:not([data-lang="en"]) [data-l="en"] { display: none !important }
+:root[data-lang="en"] [data-l="ja"] { display: none !important }
+:root[data-lang="en"] h1, :root[data-lang="en"] h2 { letter-spacing: 0 }
 </style>
 </head>
 <body>
-
-<div class="wrap">
-
-<div class="bar">
-  <a class="brand" href="index.html"><img src="icon.png" alt="" width="44" height="44"><span><b data-l="ja">QSO手帳</b><b data-l="en">QSO Field Book</b><small>Amateur radio logbook</small></span></a>
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="ja" aria-pressed="true">日本語</button><button type="button" data-set="en" aria-pressed="false">English</button></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/icon.png" alt="" width="36" height="36"><span><span data-l="ja"><b>QSO手帳</b></span><span data-l="en"><b>QSO Field Book</b></span><small>Amateur radio logbook</small></span></a>
+  <nav class="menu" aria-label="Menu"><a href="index.html" aria-current="page"><span data-l="ja">トップ</span><span data-l="en">Home</span></a><a href="index.html#features"><span data-l="ja">機能</span><span data-l="en">Features</span></a><a href="guide.html"><span data-l="ja">使い方</span><span data-l="en">Guides</span></a><a href="changelog.html"><span data-l="ja">更新履歴</span><span data-l="en">What’s new</span></a><a href="support.html"><span data-l="ja">サポート</span><span data-l="en">Support</span></a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="ja" aria-pressed="true">日本語</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div>
+<img class="icon" src="img/icon.png" alt="" width="84" height="84">
+<p class="label">Amateur radio logbook · iPhone &amp; iPad</p>
+<h1><span data-l="ja">交信するほど、<br>強くなる。</span><span data-l="en">Level up with<br>every QSO.</span></h1>
+<p class="lead"><span data-l="ja">QSO手帳は、アマチュア無線の「もう 1 局」を後押しするログ帳アプリです。交信を記録するたびに経験値がたまり、地図が塗られ、バッジや認定証が集まり、新しいデザインが解放されていきます。</span><span data-l="en">QSO Field Book is a ham radio logbook that keeps you coming back for one more contact. Every QSO earns experience, fills in the map, adds to your badges and certificates, and unlocks new designs.</span></p>
+<div class="btns"><a class="btn primary" data-l="ja" href="https://apps.apple.com/jp/app/id6842359957">App Store で見る</a><a class="btn primary" data-l="en" href="https://apps.apple.com/app/id6842359957">View on the App Store</a><a class="btn ghost" href="#trailer"><span data-l="ja">予告編を見る</span><span data-l="en">Watch the trailer</span></a></div>
+<ul class="tags" data-l="ja"><li>買い切り</li><li>広告なし</li><li>ログイン不要</li><li>アプリ内課金なし</li><li>記録は端末の中だけ</li></ul>
+<ul class="tags" data-l="en"><li>One-time purchase</li><li>No ads</li><li>No login</li><li>No in-app purchases</li><li>Your log stays on your device</li></ul>
 </div>
-<section class="panel">
-  <p class="eyebrow">Support</p>
-  <h1 data-l="ja">サポート・お問い合わせ</h1><h1 data-l="en">Support &amp; contact</h1>
-  <p class="lead" data-l="ja">QSO手帳は、アマチュア無線の交信を手早く記録し、地図やアワードで楽しく続けるための iPhone・iPad 用ログ帳アプリです。広告なし・ログイン不要で、記録はすべて端末の中に保存されます。</p>
-  <p class="lead" data-l="en">QSO Field Book is a logbook app for amateur radio on iPhone and iPad. Log contacts quickly and keep going with maps and awards. No ads, no login, and everything stays on your device.</p>
-</section>
-<section class="panel">
-  <h2 data-l="ja">お問い合わせ</h2><h2 data-l="en">Contact</h2>
-  <p data-l="ja">ご質問・不具合のご報告・ご要望は、メールでお寄せください。お使いの端末の機種と iOS のバージョン、アプリのバージョンを書き添えていただけると助かります。</p>
-  <p data-l="en">Send questions, bug reports and requests by email. It helps to include your device model, iOS version and app version.</p>
-  
-<p class="mail"><span data-l="ja">メール</span><span data-l="en">Email</span> <code>sat_dynamic@icloud.com</code>
-<button type="button" class="copy" data-copy="sat_dynamic@icloud.com" data-done="Copied" data-l="en">Copy</button><button type="button" class="copy" data-copy="sat_dynamic@icloud.com" data-done="コピーしました" data-l="ja">コピー</button></p>
-  <p class="note" data-l="ja">お返事までお時間をいただくことがあります。</p>
-  <p class="note" data-l="en">Replies may take some time.</p>
-</section>
-<section class="panel">
-  <h2 data-l="ja">よくある質問</h2><h2 data-l="en">Frequently asked questions</h2>
-  <dl>
-<dt data-l="ja">記録はどこに保存されますか?</dt><dd data-l="ja">交信記録・写真・免許状の内容は、お使いの端末の中だけに保存されます。アプリがサーバーへ送ることはありません。ネットを使うのは、「運用」の「グレーライン」の地図で「DX クラスタ・衛星・オーロラ」を選んだときに、公開データを受け取るときだけです。</dd><dt data-l="en">Where is my data stored?</dt><dd data-l="en">Your log, photos and license details are stored only on your device. The app never sends them to a server. It uses the internet only to receive public data when you choose DX cluster, satellites or aurora on the gray line map (Operating tab).</dd>
-<dt data-l="ja">機種変更のときは、どうすればいいですか?</dt><dd data-l="ja">「シャック」の「ADIFで書き出し」でファイルを保存し、新しい端末の「ADIFを読み込み」で読み込んでください。QSL カードや免許状の写真は ADIF には含まれません。</dd><dt data-l="en">How do I move to a new device?</dt><dd data-l="en">Use “Export ADIF” in Shack to save a file, then use “Import ADIF” on the new device. Photos of QSL cards and licenses are not included in ADIF files.</dd>
-<dt data-l="ja">英語の表示にできますか?</dt><dd data-l="ja">「シャック」→「言語 / Language」で English を選び、アプリを開き直すと英語になります。</dd><dt data-l="en">Can I use the app in English?</dt><dd data-l="en">Choose English in Shack → “言語 / Language”, then reopen the app.</dd>
-<dt data-l="ja">再免許のお知らせが届きません</dt><dd data-l="ja">端末の「設定」→「通知」→「QSO手帳」で通知を許可し、アプリの「シャック」→「免許状・免許証」で「再免許の時期をお知らせする」をオンにしてください。</dd><dt data-l="en">I don’t get renewal reminders</dt><dd data-l="en">Allow notifications in the device’s Settings → Notifications → QSO Field Book, and turn on “Remind me when to renew” in Shack → Licenses in the app.</dd>
-<dt data-l="ja">アワードや認定証は公式のものですか?</dt><dd data-l="ja">いいえ。アワード・バッジ・階級・認定証は、このアプリの中だけの記念・目安です。各団体が発行する公式のアワードではありません。</dd><dt data-l="en">Are the awards and certificates official?</dt><dd data-l="en">No. Awards, badges, ranks and certificates are for fun within this app only. They are not official awards issued by any organization.</dd>
-<dt data-l="ja">すべてのデータを消したいときは?</dt><dd data-l="ja">「シャック」の一番下の「すべてのデータを削除」で消せます。元に戻せないので、必要なら先に ADIF で書き出してください。アプリを削除しても消えます。</dd><dt data-l="en">How do I delete all my data?</dt><dd data-l="en">Use “Delete all data” at the bottom of Shack. It can’t be undone, so export ADIF first if you need it. Deleting the app also removes the data.</dd>
-<dt data-l="ja">対応している端末は?</dt><dd data-l="ja">iOS 17 以降の iPhone と iPad です。</dd><dt data-l="en">Which devices are supported?</dt><dd data-l="en">iPhone and iPad running iOS 17 or later.</dd>
-  </dl>
-</section>
+<div class="shots"><figure class="shot"><img data-l="ja" src="img/ss/ja/01.jpg" alt="交信するほど、強くなる" loading="lazy" width="660" height="1434"><img data-l="en" src="img/ss/en/01.jpg" alt="Level up with every QSO" loading="lazy" width="660" height="1434"></figure><figure class="shot"><img data-l="ja" src="img/ss/ja/03.jpg" alt="交信した町が、タイルになる" loading="lazy" width="660" height="1434"><img data-l="en" src="img/ss/en/03.jpg" alt="Every QSO colors a tile" loading="lazy" width="660" height="1434"></figure></div>
+</div></section>
 
-<footer>
-  <nav class="links"><span data-l="ja"><a href="privacy.html">プライバシーポリシー</a></span><span data-l="en"><a href="privacy.html">Privacy Policy</a></span></nav>
-  <p data-l="ja">QSO手帳は個人が開発したアプリです。POTA・SOTA・eQSL・LoTW・JARL などの公式アプリではなく、各団体とは関係ありません。</p>
-  <p data-l="en">QSO Field Book is an independently developed app. It is not an official app of POTA, SOTA, eQSL, LoTW, JARL or any other organization, and is not affiliated with them.</p>
-</footer>
+<section id="trailer"><div class="wrap">
+<p class="label">Trailer</p>
+<h2><span data-l="ja">90 秒の予告編</span><span data-l="en">The 90-second trailer</span></h2>
+<a class="video" data-l="ja" href="https://youtu.be/6ht0zSkI4zw" target="_blank" rel="noopener"><img src="img/trailer_ja.jpg" alt="予告編(YouTube)" width="1280" height="720" loading="lazy"><span class="play"><span></span></span></a>
+<a class="video" data-l="en" href="https://youtu.be/kEU1Fw1lS2U" target="_blank" rel="noopener"><img src="img/trailer_en.jpg" alt="Trailer (YouTube)" width="1280" height="720" loading="lazy"><span class="play"><span></span></span></a>
+<p class="note" style="margin-top:12px"><span data-l="ja">YouTube で開きます。</span><span data-l="en">Opens on YouTube.</span></p>
+</div></section>
+
+<section id="features"><div class="wrap">
+<p class="label">Features</p>
+<h2><span data-l="ja">記録して終わり、にしない。</span><span data-l="en">More than a place to write things down.</span></h2>
+<p class="lead"><span data-l="ja">育つ・集める・ふり返る・解放する。交信するほど楽しくなる仕掛けを、4 つの柱で作りました。</span><span data-l="en">Grow, collect, look back and unlock: four ways the app makes every contact more rewarding.</span></p>
+<div class="pillars"><div class="panel"><b>GROW</b><h3><span data-l="ja">育つ</span><span data-l="en">Grow</span></h3><ul data-l="ja"><li>1 局ごとに経験値。最高 Lv99</li><li>階級と特技章</li><li>毎日変わる「今日の任務」</li></ul><ul data-l="en"><li>Experience for every QSO, up to Lv 99</li><li>Ranks and insignia</li><li>Three new missions every day</li></ul></div><div class="panel"><b>COLLECT</b><h3><span data-l="ja">集める</span><span data-l="en">Collect</span></h3><ul data-l="ja"><li>交信した町がタイルになる QTH コレクション</li><li>日本地図・世界地図を塗りつぶす</li><li>アワードと 200 種類のバッジ、認定証</li></ul><ul data-l="en"><li>The QTH Collection: towns become tiles</li><li>Fill in maps of Japan and the world</li><li>Awards, 200 badges and certificates</li></ul></div><div class="panel"><b>LOOK BACK</b><h3><span data-l="ja">ふり返る</span><span data-l="en">Look back</span></h3><ul data-l="ja"><li>マイページと交信カレンダー</li><li>季節・曜日・時間帯・方角のグラフ</li><li>1 年を 1 枚にする年間交信レポート</li></ul><ul data-l="en"><li>My Page and a QSO calendar</li><li>Charts by season, weekday, hour and direction</li><li>An Annual QSO Report for your year</li></ul></div><div class="panel"><b>UNLOCK</b><h3><span data-l="ja">解放する</span><span data-l="en">Unlock</span></h3><ul data-l="ja"><li>無線機風の表示 6 種類</li><li>枠・テーマカラー・認定証のデザイン</li><li>QSL カードの模様・飾り・スタンプ</li></ul><ul data-l="en"><li>Six radio-style QSO displays</li><li>Frames, theme colors and certificate designs</li><li>QSL card patterns, frames and stamps</li></ul></div></div>
+<div class="gallery" aria-label="Screenshots"><article><figure class="shot"><img data-l="ja" src="img/ss/ja/01.jpg" alt="交信するほど、強くなる" loading="lazy" width="660" height="1434"><img data-l="en" src="img/ss/en/01.jpg" alt="Level up with every QSO" loading="lazy" width="660" height="1434"></figure><p class="num">01 · OPERATING</p><h3><span data-l="ja">交信するほど、強くなる</span><span data-l="en">Level up with every QSO</span></h3><p><span data-l="ja">新しい計器盤のような画面。経験値・連続日数・今月の交信がひと目で</span><span data-l="en">A new instrument-panel look: XP, streak and this month&#x27;s QSOs at a glance</span></p></article><article><figure class="shot"><img data-l="ja" src="img/ss/ja/02.jpg" alt="実績を、1枚の盤に" loading="lazy" width="660" height="1434"><img data-l="en" src="img/ss/en/02.jpg" alt="All your achievements, one panel" loading="lazy" width="660" height="1434"></figure><p class="num">02 · ACHIEVEMENTS</p><h3><span data-l="ja">実績を、1枚の盤に</span><span data-l="en">All your achievements, one panel</span></h3><p><span data-l="ja">階級・アワード・バッジ・地図・認定証がひとつに</span><span data-l="en">Rank, awards, badges, maps and certificates in one tab</span></p></article><article><figure class="shot"><img data-l="ja" src="img/ss/ja/03.jpg" alt="交信した町が、タイルになる" loading="lazy" width="660" height="1434"><img data-l="en" src="img/ss/en/03.jpg" alt="Every QSO colors a tile" loading="lazy" width="660" height="1434"></figure><p class="num">03 · QTH COLLECTION</p><h3><span data-l="ja">交信した町が、タイルになる</span><span data-l="en">Every QSO colors a tile</span></h3><p><span data-l="ja">都道府県・JCC・JCG・町村を、交信で集める</span><span data-l="en">Collect prefectures, cities and states as you work them</span></p></article><article><figure class="shot"><img data-l="ja" src="img/ss/ja/04.jpg" alt="ISS から、月と火星まで" loading="lazy" width="660" height="1434"><img data-l="en" src="img/ss/en/04.jpg" alt="From the ISS to the Moon and Mars" loading="lazy" width="660" height="1434"></figure><p class="num">04 · SPACE</p><h3><span data-l="ja">ISS から、月と火星まで</span><span data-l="en">From the ISS to the Moon and Mars</span></h3><p><span data-l="ja">宇宙との交信を1枚の図に。タップで詳しい図</span><span data-l="en">Your contacts beyond Earth on one chart. Tap for details</span></p></article><article><figure class="shot"><img data-l="ja" src="img/ss/ja/05.jpg" alt="ログを、グラフで読む" loading="lazy" width="660" height="1434"><img data-l="en" src="img/ss/en/05.jpg" alt="Read your log in charts" loading="lazy" width="660" height="1434"></figure><p class="num">05 · CHARTS</p><h3><span data-l="ja">ログを、グラフで読む</span><span data-l="en">Read your log in charts</span></h3><p><span data-l="ja">季節・曜日・時間帯・方角。自分の運用が見えてくる</span><span data-l="en">Season, weekday, hour and direction: see how you operate</span></p></article><article><figure class="shot"><img data-l="ja" src="img/ss/ja/06.jpg" alt="QSL カードをデザイン・印刷" loading="lazy" width="660" height="1434"><img data-l="en" src="img/ss/en/06.jpg" alt="Design and print QSL cards" loading="lazy" width="660" height="1434"></figure><p class="num">06 · QSL & REPORT</p><h3><span data-l="ja">QSL カードをデザイン・印刷</span><span data-l="en">Design and print QSL cards</span></h3><p><span data-l="ja">年間交信レポートも作って印刷できる</span><span data-l="en">Make and print your Annual QSO Report too</span></p></article><article><figure class="shot"><img data-l="ja" src="img/ss/ja/07.jpg" alt="階級と特技章を上げよう" loading="lazy" width="660" height="1434"><img data-l="en" src="img/ss/en/07.jpg" alt="Climb ranks and insignia" loading="lazy" width="660" height="1434"></figure><p class="num">07 · AWARDS</p><h3><span data-l="ja">階級と特技章を上げよう</span><span data-l="en">Climb ranks and insignia</span></h3><p><span data-l="ja">アワード・バッジ・毎日の任務で、次の1局へ</span><span data-l="en">Awards, badges and daily missions keep you on the air</span></p></article><article><figure class="shot"><img data-l="ja" src="img/ss/ja/08.jpg" alt="認定証を集めよう" loading="lazy" width="660" height="1434"><img data-l="en" src="img/ss/en/08.jpg" alt="Collect certificates" loading="lazy" width="660" height="1434"></figure><p class="num">08 · CERTIFICATES</p><h3><span data-l="ja">認定証を集めよう</span><span data-l="en">Collect certificates</span></h3><p><span data-l="ja">達成したアワードが、分野ごとの認定証に</span><span data-l="en">Each completed award earns its own certificate</span></p></article><article><figure class="shot"><img data-l="ja" src="img/ss/ja/09.jpg" alt="海外のバンドプランも" loading="lazy" width="660" height="1434"><img data-l="en" src="img/ss/en/09.jpg" alt="Band plans worldwide" loading="lazy" width="660" height="1434"></figure><p class="num">09 · BAND PLAN</p><h3><span data-l="ja">海外のバンドプランも</span><span data-l="en">Band plans worldwide</span></h3><p><span data-l="ja">IARU 第1〜第3地域・アメリカ・イギリス・ドイツ・オーストラリア</span><span data-l="en">IARU Regions 1-3, the US, UK, Germany and Australia</span></p></article><article><figure class="shot"><img data-l="ja" src="img/ss/ja/10.jpg" alt="日本地図を塗りつぶそう" loading="lazy" width="660" height="1434"><img data-l="en" src="img/ss/en/10.jpg" alt="Fill in the map of your QSOs" loading="lazy" width="660" height="1434"></figure><p class="num">10 · MAP</p><h3><span data-l="ja">日本地図を塗りつぶそう</span><span data-l="en">Fill in the map of your QSOs</span></h3><p><span data-l="ja">交信した都道府県・市郡区に色が付く</span><span data-l="en">Countries, states and cities color in as you work them</span></p></article></div>
+</div></section>
+
+<section><div class="wrap">
+<p class="label">Fast logging</p>
+<div class="cta"><div>
+<h2><span data-l="ja">記録は、コールサインを入れて保存するだけ。</span><span data-l="en">Just enter a callsign and save.</span></h2>
+<p class="lead"><span data-l="ja">日時(UTC / JST)と RST は自動。以前の相手は候補に出て、音声でも入力できます。国・地域はコールサインから判定し、国内局は JCC・JCG・町村番号も。POTA / SOTA と、重複チェック付きのコンテストモードにも対応しています。</span><span data-l="en">Date and time (UTC) and RST fill in automatically. Past stations are suggested, voice entry runs on the device, and the country is detected from the callsign. POTA / SOTA and a contest mode with dupe checking are built in.</span></p>
+</div><a class="btn ghost" href="guide-first-qso.html"><span data-l="ja">はじめての 1 局を記録する →</span><span data-l="en">Log your first QSO →</span></a></div>
+</div></section>
+
+<section><div class="wrap">
+<p class="label">Guides</p>
+<h2><span data-l="ja">使い方・ケーススタディ</span><span data-l="en">Guides &amp; case studies</span></h2>
+<div class="trio"><a class="card panel" href="guide-first-qso.html"><span class="kind"><span data-l="ja">はじめての方へ</span><span data-l="en">Getting started</span></span><h3><span data-l="ja">はじめての 1 局を記録する</span><span data-l="en">Log your first QSO</span></h3><p><span data-l="ja">自分のコールサインを登録したら、「運用」の「＋QSO」から相手のコールサインを入れて保存する。基本はそれだけです。</span><span data-l="en">Register your callsign, then tap “+ QSO” on the Operating tab, enter the other station’s callsign and save. That’s the basics.</span></p></a><a class="card panel" href="guide-portable.html"><span class="kind"><span data-l="ja">ケーススタディ</span><span data-l="en">Case study</span></span><h3><span data-l="ja">移動運用の 1 日 ― 町をタイルで集める</span><span data-l="en">A day of portable operating: collecting towns as tiles</span></h3><p><span data-l="ja">JA1ABC(架空の局)が、週末に山と公園へ出かけた 1 日を例に、移動運用での使い方を追います。</span><span data-l="en">Follow JA1ABC (a fictional station) through a weekend day on a summit and in a park to see how the app fits portable operating.</span></p></a><a class="card panel" href="guide-dx.html"><span class="kind"><span data-l="ja">ケーススタディ</span><span data-l="en">Case study</span></span><h3><span data-l="ja">DX を狙う ― グレーラインとロングパス</span><span data-l="en">Chasing DX: gray line and long path</span></h3><p><span data-l="ja">「いま、どこが開けそうか」を地図で見て、まだ交信していない国・地域を狙う。DX の道具は「運用」タブの「ツール」にまとまっています。</span><span data-l="en">See on the map where the band might be open, and go after entities you haven’t worked yet. The DX tools live under Tools on the Operating tab.</span></p></a></div>
+<div class="btns"><a class="btn ghost" href="guide.html"><span data-l="ja">すべての記事を見る →</span><span data-l="en">See all guides →</span></a></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="cta"><div>
+<p class="label">Brochure</p>
+<h2><span data-l="ja">パンフレット</span><span data-l="en">Brochure</span></h2>
+<p class="lead"><span data-l="ja">機能をまとめたパンフレット(PDF)です。クラブの集まりやイベントでも、印刷して配っていただけます。</span><span data-l="en">A PDF brochure of the app’s features. Feel free to print it for club meetings and events.</span></p>
+</div><div class="btns" style="margin-top:0">
+<a class="btn ghost" href="files/QSOFieldBook_brochure_ja.pdf" data-l="ja">日本語版 PDF</a><a class="btn ghost" href="files/QSOFieldBook_brochure_en.pdf" data-l="ja">英語版 PDF</a>
+<a class="btn ghost" href="files/QSOFieldBook_brochure_en.pdf" data-l="en">English PDF</a><a class="btn ghost" href="files/QSOFieldBook_brochure_ja.pdf" data-l="en">Japanese PDF</a>
+</div></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="trio" style="margin-top:0">
+<a class="card panel" href="changelog.html"><span class="kind">What’s new</span><h3><span data-l="ja">更新履歴</span><span data-l="en">What’s new</span></h3><p><span data-l="ja">1.5 では、計器盤のような新しいデザインに作り直しました。</span><span data-l="en">Version 1.5 brings an all-new instrument-panel design.</span></p></a>
+<a class="card panel" href="support.html"><span class="kind">Support</span><h3><span data-l="ja">サポート・お問い合わせ</span><span data-l="en">Support &amp; contact</span></h3><p><span data-l="ja">よくある質問と、メールでのお問い合わせ先。</span><span data-l="en">FAQ and how to reach us by email.</span></p></a>
+<a class="card panel" href="privacy.html"><span class="kind">Privacy</span><h3><span data-l="ja">プライバシーポリシー</span><span data-l="en">Privacy Policy</span></h3><p><span data-l="ja">記録はすべて端末の中に保存され、外へ送りません。</span><span data-l="en">Your log stays on your device and is never sent out.</span></p></a>
 </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <nav><a href="guide.html"><span data-l="ja">使い方</span><span data-l="en">Guides</span></a><a href="changelog.html"><span data-l="ja">更新履歴</span><span data-l="en">What’s new</span></a><a href="support.html"><span data-l="ja">サポート</span><span data-l="en">Support</span></a><a href="privacy.html"><span data-l="ja">プライバシーポリシー</span><span data-l="en">Privacy Policy</span></a><a href="https://apps.apple.com/jp/app/id6842359957" data-l="ja">App Store</a><a href="https://apps.apple.com/app/id6842359957" data-l="en">App Store</a></nav>
+  <p data-l="ja">QSO手帳は個人が開発したアプリです。POTA・SOTA・eQSL・LoTW・JARL などの公式アプリではなく、各団体とは関係ありません。アワード・バッジ・階級・認定証は、このアプリの中だけの記念・目安です。</p>
+  <p data-l="en">QSO Field Book is an independently developed app. It is not an official app of POTA, SOTA, eQSL, LoTW, JARL or any other organization, and is not affiliated with them. Awards, badges, ranks and certificates are keepsakes within this app only.</p>
+  <p>App Store は Apple Inc. のサービスマークです。 / App Store is a service mark of Apple Inc.</p>
+</div></footer>
+
 <script>
 (function () {
-  var root = document.documentElement;
-  function set(l) {
+  var root = document.documentElement, KEY = "qfb-lang";
+  function set(l, save) {
     root.dataset.lang = l; root.lang = l;
     document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === l)); });
     document.title = l === "en" ? root.dataset.titleEn : root.dataset.titleJa;
+    if (save) { try { localStorage.setItem(KEY, l); } catch (e) {} }
   }
-  var h = location.hash.replace("#", "");
-  set(h === "en" || h === "ja" ? h : ((navigator.language || "ja").toLowerCase().indexOf("ja") === 0 ? "ja" : "en"));
-  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.set); }); });
+  var q = (location.search.match(/lang=(ja|en)/) || [])[1] || location.hash.replace("#", ""), saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  set(q === "en" || q === "ja" ? q : (saved || ((navigator.language || "ja").toLowerCase().indexOf("ja") === 0 ? "ja" : "en")), false);
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.set, true); }); });
   document.querySelectorAll(".copy").forEach(function (b) {
     b.addEventListener("click", function () {
       var done = function () { var t = b.textContent; b.textContent = b.dataset.done; setTimeout(function () { b.textContent = t; }, 1600); };
@@ -128,7 +261,33 @@ footer { font-size: 13px; color: var(--muted) }
       try { navigator.clipboard.writeText(b.dataset.copy).then(done, sel); } catch (e) { sel(); }
     });
   });
+  // 日本語の見出しを言葉の切れ目で折り返す(auto-phrase が使えない Safari などのため。使えるブラウザでも害はない)。
+  // 句読点・中黒・ダッシュ・空白のあと、漢字・カタカナ・英数字・」に続く助詞のあとで区切り、区切った塊の中では折り返さない
+  {
+    var cut = /([、。・―\s]+|(?:[^ぁ-ゟ\s][をがはにでとへのも](?=.)))/g;
+    document.querySelectorAll("h1, h2, h3").forEach(function (h) {
+      var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [], n;
+      while ((n = w.nextNode())) nodes.push(n);
+      nodes.forEach(function (t) {
+        var s = t.nodeValue, parts = [], last = 0;
+        if (!/[\u3040-\u30ff\u4e00-\u9fff]/.test(s)) return;
+        s.replace(cut, function (m, g, i) { parts.push(s.slice(last, i + m.length)); last = i + m.length; return m; });
+        parts.push(s.slice(last));
+        parts = parts.filter(function (p) { return p; });
+        if (parts.length < 2) return;
+        var f = document.createDocumentFragment();
+        parts.forEach(function (p) {
+          var m = p.match(/^(\s*)([\s\S]*?)(\s*)$/);
+          if (m[1]) f.appendChild(document.createTextNode(m[1]));
+          if (m[2]) { var e = document.createElement("span"); e.className = "ph"; e.textContent = m[2]; f.appendChild(e); }
+          if (m[3]) f.appendChild(document.createTextNode(m[3]));
+        });
+        t.parentNode.replaceChild(f, t);
+      });
+    });
+  }
 })();
 </script>
+
 </body>
 </html>

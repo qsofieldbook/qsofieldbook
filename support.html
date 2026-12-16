@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja" data-title-ja="サポート | QSO手帳" data-title-en="Support | QSO Field Book">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>サポート | QSO手帳</title>
+<meta name="description" content="QSO手帳のお問い合わせとよくある質問。">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="canonical" href="https://qsofieldbook.github.io/qsofieldbook/support.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QSO手帳 / QSO Field Book">
+<meta property="og:title" content="サポート | QSO手帳">
+<meta property="og:description" content="QSO手帳のお問い合わせとよくある質問。">
+<meta property="og:url" content="https://qsofieldbook.github.io/qsofieldbook/support.html">
+<meta property="og:image" content="https://qsofieldbook.github.io/qsofieldbook/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6842359957">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap">
+<style>
+:root {
+  --bg: #070707; --panel: #121110; --panel2: #1a1815; --ink: #f0e8dc; --muted: #a2988c; --line: rgba(240,232,220,.14);
+  --accent: #d9782a; --accent-soft: rgba(217,120,42,.14); --grid: rgba(240,232,220,.035);
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --serif: "Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif;
+  --sans: "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.85 var(--sans);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px; -webkit-font-smoothing: antialiased }
+img { max-width: 100%; height: auto; display: block }
+a { color: var(--accent); text-underline-offset: 3px }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)) }
+.narrow { max-width: 780px }
+
+/* 上の帯 */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(7,7,7,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line) }
+.top .wrap { display: flex; align-items: center; gap: 12px 24px; min-height: 64px; flex-wrap: wrap; padding-block: 8px }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; margin-right: auto }
+.brand img { width: 36px; height: 36px; border-radius: 8px }
+.brand b { font: 700 17px/1.1 var(--serif); letter-spacing: .02em }
+.brand small { display: block; font: 500 10px/1.4 var(--mono); color: var(--muted); letter-spacing: .16em; text-transform: uppercase }
+nav.menu { display: flex; gap: 4px 18px; flex-wrap: wrap; font: 600 13px/1 var(--sans) }
+nav.menu a { color: var(--ink); text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent }
+nav.menu a:hover, nav.menu a[aria-current="page"] { border-color: var(--accent) }
+@media (max-width: 400px) { nav.menu { gap: 4px 12px; font-size: 12.5px } }
+@media (max-width: 700px) { .top { position: static } }
+h1, h2, h3 { word-break: auto-phrase; text-wrap: balance }
+.ph { display: inline-block }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px }
+.lang button { font: 600 12px/1 var(--mono); border: 0; background: none; color: var(--muted); padding: 8px 12px; border-radius: 999px; cursor: pointer }
+.lang button[aria-pressed="true"] { background: var(--accent); color: #0b0906 }
+
+/* 共通の部品 */
+.label { font: 600 11px/1.2 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; display: flex; align-items: center; gap: 10px }
+.label::before { content: ""; width: 36px; height: 8px; background: repeating-linear-gradient(135deg, var(--accent) 0 4px, transparent 4px 8px) }
+h1, h2, h3 { text-wrap: balance }
+h1 { font: 700 clamp(34px, 6.4vw, 64px)/1.18 var(--serif); margin: 0 0 18px; letter-spacing: .01em }
+h2 { font: 700 clamp(26px, 4vw, 38px)/1.3 var(--serif); margin: 0 0 16px }
+h3 { font: 700 19px/1.5 var(--sans); margin: 0 0 8px }
+p { margin: 0 0 14px } p:last-child { margin-bottom: 0 }
+.lead { color: var(--muted); font-size: 17px; max-width: 62ch }
+section { padding-block: 72px; border-top: 1px solid var(--line) }
+section:first-of-type { border-top: 0 }
+.btn { display: inline-flex; align-items: center; gap: 10px; font: 700 15px/1 var(--sans); text-decoration: none; padding: 15px 22px; border-radius: 6px; border: 1px solid var(--accent) }
+.btn.primary { background: var(--accent); color: #0b0906 }
+.btn.ghost { color: var(--ink); border-color: var(--line) }
+.btn.ghost:hover { border-color: var(--accent) }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none }
+.tags li { font: 600 12px/1 var(--mono); letter-spacing: .06em; border: 1px solid var(--line); padding: 8px 10px; color: var(--muted) }
+.panel { background: var(--panel); border: 1px solid var(--line); padding: 28px; position: relative;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px) }
+
+/* スクショ:四隅にかぎ括弧 */
+.shot { margin: 0; position: relative; padding: 10px }
+.shot img { border-radius: 14px; border: 1px solid var(--line) }
+.shot::before, .shot::after { content: ""; position: absolute; width: 22px; height: 22px; border: 2px solid var(--accent) }
+.shot::before { left: 0; top: 0; border-right: 0; border-bottom: 0 }
+.shot::after { right: 0; bottom: 0; border-left: 0; border-top: 0 }
+
+/* トップの見出し */
+.hero { padding-block: 56px 72px }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center }
+.hero .icon { width: 84px; height: 84px; border-radius: 18px; margin-bottom: 22px; border: 1px solid var(--line) }
+.hero .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start }
+.hero .shots .shot:nth-child(2) { margin-top: 56px }
+@media (max-width: 820px) { .hero .wrap { grid-template-columns: 1fr } .hero .shots { max-width: 420px } }
+
+/* 予告編 */
+.video { display: block; position: relative; border: 1px solid var(--line); overflow: hidden; border-radius: 6px }
+.video img { width: 100%; transition: transform .4s }
+.video:hover img { transform: scale(1.02) }
+.video .play { position: absolute; inset: 0; display: grid; place-items: center }
+.video .play span { width: 84px; height: 84px; border-radius: 50%; background: rgba(7,7,7,.72); border: 2px solid var(--accent); display: grid; place-items: center }
+.video .play span::after { content: ""; border-left: 24px solid var(--accent); border-top: 15px solid transparent; border-bottom: 15px solid transparent; margin-left: 6px }
+
+/* 4 つの柱 */
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px }
+@media (max-width: 1000px) { .pillars { grid-template-columns: repeat(2, 1fr) } }
+@media (max-width: 560px) { .pillars { grid-template-columns: 1fr } }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px }
+@media (max-width: 900px) { .trio { grid-template-columns: 1fr } }
+.pillars .panel b { font: 700 13px/1 var(--mono); color: var(--accent); letter-spacing: .14em; display: block; margin-bottom: 12px }
+.pillars ul { margin: 0; padding-left: 1.1em; color: var(--muted); font-size: 15px }
+
+/* スクショの並び(横に流す) */
+.gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 260px); gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 2px 18px; margin-top: 32px }
+.gallery article { scroll-snap-align: start }
+.gallery .num { font: 600 11px/1 var(--mono); color: var(--accent); letter-spacing: .16em; margin: 12px 0 6px }
+.gallery h3 { font-size: 16px; margin-bottom: 4px }
+.gallery p { font-size: 14px; color: var(--muted) }
+
+/* 記事のカード */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 32px }
+.card { display: block; color: inherit; text-decoration: none; transition: border-color .2s }
+.card:hover { border-color: var(--accent) }
+.card .kind { font: 600 11px/1 var(--mono); color: var(--accent); letter-spacing: .16em; text-transform: uppercase }
+.card h3 { margin: 12px 0 8px; font: 700 20px/1.45 var(--serif) }
+.card p { color: var(--muted); font-size: 15px }
+
+/* 記事 */
+.article h1 { font-size: clamp(30px, 5vw, 46px) }
+.article h2 { font: 700 24px/1.45 var(--serif); margin: 48px 0 14px; padding-top: 22px; border-top: 1px solid var(--line) }
+.article ul { padding-left: 1.2em } .article li { margin-bottom: 6px }
+.article .with-shot { display: grid; grid-template-columns: 1fr 260px; gap: 36px; align-items: start }
+.article .with-shot .shot { position: sticky; top: 96px }
+@media (max-width: 760px) { .article .with-shot { grid-template-columns: 1fr } .article .with-shot .shot { position: static; max-width: 280px } }
+.callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 14px 18px; margin: 20px 0; font-size: 15px }
+.next { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px }
+
+/* 更新履歴 */
+.release { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding-block: 32px; border-top: 1px solid var(--line) }
+.release .ver { font: 700 30px/1 var(--mono); color: var(--accent) }
+.release h3 { margin-top: 18px } .release h3:first-child { margin-top: 0 }
+.release ul { margin: 0; padding-left: 1.1em; color: var(--ink) }
+.release li { margin-bottom: 4px }
+@media (max-width: 640px) { .release { grid-template-columns: 1fr; gap: 10px } }
+
+/* サポート */
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
+code { font: 600 15px/1.4 var(--mono); background: var(--panel2); border: 1px solid var(--line); padding: 7px 11px; border-radius: 6px; word-break: break-all; user-select: all }
+.copy { font: 600 13px/1 var(--mono); border: 1px solid var(--accent); color: var(--accent); background: none; padding: 10px 14px; border-radius: 6px; cursor: pointer }
+dl { margin: 0 } dt { font-weight: 700; padding-top: 18px; border-top: 1px solid var(--line) } dt:first-child { border-top: 0; padding-top: 0 }
+dd { margin: 6px 0 18px; color: var(--muted) } dd:last-child { margin-bottom: 0 }
+.policy h3 { font-size: 17px; margin: 26px 0 6px } .policy .date { font: 500 14px/1.6 var(--mono); color: var(--muted); margin-top: 24px }
+.policy .mail span { font-weight: 700 }
+.note { font-size: 14px; color: var(--muted) }
+.cta { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center }
+@media (max-width: 700px) { .cta { grid-template-columns: 1fr } }
+
+footer { border-top: 1px solid var(--line); padding-block: 40px 56px; font-size: 13px; color: var(--muted) }
+footer nav { display: flex; gap: 8px 22px; flex-wrap: wrap; margin-bottom: 18px; font-size: 14px }
+footer nav a { color: var(--ink); text-decoration: none } footer nav a:hover { color: var(--accent) }
+
+:root:not([data-lang="en"]) [data-l="en"] { display: none !important }
+:root[data-lang="en"] [data-l="ja"] { display: none !important }
+:root[data-lang="en"] h1, :root[data-lang="en"] h2 { letter-spacing: 0 }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/icon.png" alt="" width="36" height="36"><span><span data-l="ja"><b>QSO手帳</b></span><span data-l="en"><b>QSO Field Book</b></span><small>Amateur radio logbook</small></span></a>
+  <nav class="menu" aria-label="Menu"><a href="index.html"><span data-l="ja">トップ</span><span data-l="en">Home</span></a><a href="index.html#features"><span data-l="ja">機能</span><span data-l="en">Features</span></a><a href="guide.html"><span data-l="ja">使い方</span><span data-l="en">Guides</span></a><a href="changelog.html"><span data-l="ja">更新履歴</span><span data-l="en">What’s new</span></a><a href="support.html" aria-current="page"><span data-l="ja">サポート</span><span data-l="en">Support</span></a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="ja" aria-pressed="true">日本語</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+</div></header>
+<main>
+<section><div class="wrap narrow">
+<p class="label">Support</p>
+<h1><span data-l="ja">サポート・お問い合わせ</span><span data-l="en">Support &amp; contact</span></h1>
+<p class="lead"><span data-l="ja">ご質問・不具合のご報告・ご要望は、メールでお寄せください。お使いの端末の機種と iOS のバージョン、アプリのバージョンを書き添えていただけると助かります。</span><span data-l="en">Send questions, bug reports and requests by email. It helps to include your device model, iOS version and app version.</span></p>
+<div class="panel" style="margin-top:28px">
+<p class="mail"><b><span data-l="ja">メール</span><span data-l="en">Email</span></b> <code>sat_dynamic@icloud.com</code>
+<button type="button" class="copy" data-copy="sat_dynamic@icloud.com" data-done="コピーしました" data-l="ja">コピー</button><button type="button" class="copy" data-copy="sat_dynamic@icloud.com" data-done="Copied" data-l="en">Copy</button></p>
+<p class="note"><span data-l="ja">お返事までお時間をいただくことがあります。</span><span data-l="en">Replies may take some time.</span></p>
+</div>
+<h2 style="margin-top:56px"><span data-l="ja">よくある質問</span><span data-l="en">Frequently asked questions</span></h2>
+<div class="panel"><dl><dt data-l="ja">記録はどこに保存されますか?</dt><dd data-l="ja">交信記録・写真・免許状の内容は、お使いの端末の中だけに保存されます。アプリがサーバーへ送ることはありません。ネットを使うのは、「運用」の「グレーライン」の地図で「DX クラスタ・衛星・オーロラ」を選んだときに、公開データを受け取るときだけです。</dd><dt data-l="en">Where is my data stored?</dt><dd data-l="en">Your log, photos and license details are stored only on your device. The app never sends them to a server. It uses the internet only to receive public data when you choose DX cluster, satellites or aurora on the gray line map (Operating tab).</dd><dt data-l="ja">機種変更のときは、どうすればいいですか?</dt><dd data-l="ja">クイックスタートで古い端末から移すか、iCloud バックアップまたは Mac(Finder)のバックアップから新しい端末を復元すれば、記録・写真・レベル・設定がすべてそのまま引き継がれます。「新しい iPhone として設定」で何も移さずに始めた場合は引き継がれません(QSO手帳はクラウドで同期していません)。念のため、機種変更の前に「シャック」の「ADIFで書き出し」でファイルを作り、iCloud Drive などに保存しておくと、新しい端末の「ADIFを読み込み」で交信記録を戻せます(QSL カードや免許状の写真は ADIF に含まれません)。</dd><dt data-l="en">How do I move to a new device?</dt><dd data-l="en">Move with Quick Start from your old device, or restore the new device from an iCloud backup or a Mac (Finder) backup, and your QSOs, photos, levels and settings all carry over. If you set up the new device as a new iPhone without transferring anything, nothing carries over (QSO Field Book does not sync through the cloud). Just in case, use “Export ADIF” in Shack before changing devices and save the file to iCloud Drive or similar; you can then restore your QSOs with “Import ADIF” on the new device (photos of QSL cards and licenses are not included in ADIF files).</dd><dt data-l="ja">英語の表示にできますか?</dt><dd data-l="ja">「シャック」→「言語 / Language」で English を選び、アプリを開き直すと英語になります。</dd><dt data-l="en">Can I use the app in English?</dt><dd data-l="en">Choose English in Shack → “言語 / Language”, then reopen the app.</dd><dt data-l="ja">再免許のお知らせが届きません</dt><dd data-l="ja">端末の「設定」→「通知」→「QSO手帳」で通知を許可し、アプリの「シャック」→「免許状・免許証」で「再免許の時期をお知らせする」をオンにしてください。</dd><dt data-l="en">I don’t get renewal reminders</dt><dd data-l="en">Allow notifications in the device’s Settings → Notifications → QSO Field Book, and turn on “Remind me when to renew” in Shack → Licenses in the app.</dd><dt data-l="ja">アワードや認定証は公式のものですか?</dt><dd data-l="ja">いいえ。アワード・バッジ・階級・認定証は、このアプリの中だけの記念・目安です。各団体が発行する公式のアワードではありません。</dd><dt data-l="en">Are the awards and certificates official?</dt><dd data-l="en">No. Awards, badges, ranks and certificates are for fun within this app only. They are not official awards issued by any organization.</dd><dt data-l="ja">すべてのデータを消したいときは?</dt><dd data-l="ja">「シャック」の一番下の「すべてのデータを削除」で消せます。元に戻せないので、必要なら先に ADIF で書き出してください。アプリを削除しても消えます。</dd><dt data-l="en">How do I delete all my data?</dt><dd data-l="en">Use “Delete all data” at the bottom of Shack. It can’t be undone, so export ADIF first if you need it. Deleting the app also removes the data.</dd><dt data-l="ja">対応している端末は?</dt><dd data-l="ja">iOS 17 以降の iPhone と iPad です。</dd><dt data-l="en">Which devices are supported?</dt><dd data-l="en">iPhone and iPad running iOS 17 or later.</dd></dl></div>
+<p style="margin-top:28px"><span data-l="ja">使い方は <a href="guide.html">使い方・ケーススタディ</a> にもまとめています。</span><span data-l="en">See also the <a href="guide.html">guides and case studies</a>.</span></p>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <nav><a href="guide.html"><span data-l="ja">使い方</span><span data-l="en">Guides</span></a><a href="changelog.html"><span data-l="ja">更新履歴</span><span data-l="en">What’s new</span></a><a href="support.html"><span data-l="ja">サポート</span><span data-l="en">Support</span></a><a href="privacy.html"><span data-l="ja">プライバシーポリシー</span><span data-l="en">Privacy Policy</span></a><a href="https://apps.apple.com/jp/app/id6842359957" data-l="ja">App Store</a><a href="https://apps.apple.com/app/id6842359957" data-l="en">App Store</a></nav>
+  <p data-l="ja">QSO手帳は個人が開発したアプリです。POTA・SOTA・eQSL・LoTW・JARL などの公式アプリではなく、各団体とは関係ありません。アワード・バッジ・階級・認定証は、このアプリの中だけの記念・目安です。</p>
+  <p data-l="en">QSO Field Book is an independently developed app. It is not an official app of POTA, SOTA, eQSL, LoTW, JARL or any other organization, and is not affiliated with them. Awards, badges, ranks and certificates are keepsakes within this app only.</p>
+  <p>App Store は Apple Inc. のサービスマークです。 / App Store is a service mark of Apple Inc.</p>
+</div></footer>
+
+<script>
+(function () {
+  var root = document.documentElement, KEY = "qfb-lang";
+  function set(l, save) {
+    root.dataset.lang = l; root.lang = l;
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === l)); });
+    document.title = l === "en" ? root.dataset.titleEn : root.dataset.titleJa;
+    if (save) { try { localStorage.setItem(KEY, l); } catch (e) {} }
+  }
+  var q = (location.search.match(/lang=(ja|en)/) || [])[1] || location.hash.replace("#", ""), saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  set(q === "en" || q === "ja" ? q : (saved || ((navigator.language || "ja").toLowerCase().indexOf("ja") === 0 ? "ja" : "en")), false);
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.set, true); }); });
+  document.querySelectorAll(".copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var done = function () { var t = b.textContent; b.textContent = b.dataset.done; setTimeout(function () { b.textContent = t; }, 1600); };
+      var sel = function () { var c = document.querySelector(".mail code"); var r = document.createRange(); r.selectNodeContents(c); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+      try { navigator.clipboard.writeText(b.dataset.copy).then(done, sel); } catch (e) { sel(); }
+    });
+  });
+  // 日本語の見出しを言葉の切れ目で折り返す(auto-phrase が使えない Safari などのため。使えるブラウザでも害はない)。
+  // 句読点・中黒・ダッシュ・空白のあと、漢字・カタカナ・英数字・」に続く助詞のあとで区切り、区切った塊の中では折り返さない
+  {
+    var cut = /([、。・―\s]+|(?:[^ぁ-ゟ\s][をがはにでとへのも](?=.)))/g;
+    document.querySelectorAll("h1, h2, h3").forEach(function (h) {
+      var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [], n;
+      while ((n = w.nextNode())) nodes.push(n);
+      nodes.forEach(function (t) {
+        var s = t.nodeValue, parts = [], last = 0;
+        if (!/[\u3040-\u30ff\u4e00-\u9fff]/.test(s)) return;
+        s.replace(cut, function (m, g, i) { parts.push(s.slice(last, i + m.length)); last = i + m.length; return m; });
+        parts.push(s.slice(last));
+        parts = parts.filter(function (p) { return p; });
+        if (parts.length < 2) return;
+        var f = document.createDocumentFragment();
+        parts.forEach(function (p) {
+          var m = p.match(/^(\s*)([\s\S]*?)(\s*)$/);
+          if (m[1]) f.appendChild(document.createTextNode(m[1]));
+          if (m[2]) { var e = document.createElement("span"); e.className = "ph"; e.textContent = m[2]; f.appendChild(e); }
+          if (m[3]) f.appendChild(document.createTextNode(m[3]));
+        });
+        t.parentNode.replaceChild(f, t);
+      });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

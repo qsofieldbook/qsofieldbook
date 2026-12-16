@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja" data-title-ja="更新履歴 | QSO手帳" data-title-en="What’s new | QSO Field Book">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>更新履歴 | QSO手帳</title>
+<meta name="description" content="QSO手帳の更新履歴。">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="canonical" href="https://qsofieldbook.github.io/qsofieldbook/changelog.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QSO手帳 / QSO Field Book">
+<meta property="og:title" content="更新履歴 | QSO手帳">
+<meta property="og:description" content="QSO手帳の更新履歴。">
+<meta property="og:url" content="https://qsofieldbook.github.io/qsofieldbook/changelog.html">
+<meta property="og:image" content="https://qsofieldbook.github.io/qsofieldbook/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6842359957">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap">
+<style>
+:root {
+  --bg: #070707; --panel: #121110; --panel2: #1a1815; --ink: #f0e8dc; --muted: #a2988c; --line: rgba(240,232,220,.14);
+  --accent: #d9782a; --accent-soft: rgba(217,120,42,.14); --grid: rgba(240,232,220,.035);
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --serif: "Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif;
+  --sans: "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.85 var(--sans);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px; -webkit-font-smoothing: antialiased }
+img { max-width: 100%; height: auto; display: block }
+a { color: var(--accent); text-underline-offset: 3px }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)) }
+.narrow { max-width: 780px }
+
+/* 上の帯 */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(7,7,7,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line) }
+.top .wrap { display: flex; align-items: center; gap: 12px 24px; min-height: 64px; flex-wrap: wrap; padding-block: 8px }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; margin-right: auto }
+.brand img { width: 36px; height: 36px; border-radius: 8px }
+.brand b { font: 700 17px/1.1 var(--serif); letter-spacing: .02em }
+.brand small { display: block; font: 500 10px/1.4 var(--mono); color: var(--muted); letter-spacing: .16em; text-transform: uppercase }
+nav.menu { display: flex; gap: 4px 18px; flex-wrap: wrap; font: 600 13px/1 var(--sans) }
+nav.menu a { color: var(--ink); text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent }
+nav.menu a:hover, nav.menu a[aria-current="page"] { border-color: var(--accent) }
+@media (max-width: 400px) { nav.menu { gap: 4px 12px; font-size: 12.5px } }
+@media (max-width: 700px) { .top { position: static } }
+h1, h2, h3 { word-break: auto-phrase; text-wrap: balance }
+.ph { display: inline-block }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px }
+.lang button { font: 600 12px/1 var(--mono); border: 0; background: none; color: var(--muted); padding: 8px 12px; border-radius: 999px; cursor: pointer }
+.lang button[aria-pressed="true"] { background: var(--accent); color: #0b0906 }
+
+/* 共通の部品 */
+.label { font: 600 11px/1.2 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; display: flex; align-items: center; gap: 10px }
+.label::before { content: ""; width: 36px; height: 8px; background: repeating-linear-gradient(135deg, var(--accent) 0 4px, transparent 4px 8px) }
+h1, h2, h3 { text-wrap: balance }
+h1 { font: 700 clamp(34px, 6.4vw, 64px)/1.18 var(--serif); margin: 0 0 18px; letter-spacing: .01em }
+h2 { font: 700 clamp(26px, 4vw, 38px)/1.3 var(--serif); margin: 0 0 16px }
+h3 { font: 700 19px/1.5 var(--sans); margin: 0 0 8px }
+p { margin: 0 0 14px } p:last-child { margin-bottom: 0 }
+.lead { color: var(--muted); font-size: 17px; max-width: 62ch }
+section { padding-block: 72px; border-top: 1px solid var(--line) }
+section:first-of-type { border-top: 0 }
+.btn { display: inline-flex; align-items: center; gap: 10px; font: 700 15px/1 var(--sans); text-decoration: none; padding: 15px 22px; border-radius: 6px; border: 1px solid var(--accent) }
+.btn.primary { background: var(--accent); color: #0b0906 }
+.btn.ghost { color: var(--ink); border-color: var(--line) }
+.btn.ghost:hover { border-color: var(--accent) }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none }
+.tags li { font: 600 12px/1 var(--mono); letter-spacing: .06em; border: 1px solid var(--line); padding: 8px 10px; color: var(--muted) }
+.panel { background: var(--panel); border: 1px solid var(--line); padding: 28px; position: relative;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px) }
+
+/* スクショ:四隅にかぎ括弧 */
+.shot { margin: 0; position: relative; padding: 10px }
+.shot img { border-radius: 14px; border: 1px solid var(--line) }
+.shot::before, .shot::after { content: ""; position: absolute; width: 22px; height: 22px; border: 2px solid var(--accent) }
+.shot::before { left: 0; top: 0; border-right: 0; border-bottom: 0 }
+.shot::after { right: 0; bottom: 0; border-left: 0; border-top: 0 }
+
+/* トップの見出し */
+.hero { padding-block: 56px 72px }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center }
+.hero .icon { width: 84px; height: 84px; border-radius: 18px; margin-bottom: 22px; border: 1px solid var(--line) }
+.hero .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start }
+.hero .shots .shot:nth-child(2) { margin-top: 56px }
+@media (max-width: 820px) { .hero .wrap { grid-template-columns: 1fr } .hero .shots { max-width: 420px } }
+
+/* 予告編 */
+.video { display: block; position: relative; border: 1px solid var(--line); overflow: hidden; border-radius: 6px }
+.video img { width: 100%; transition: transform .4s }
+.video:hover img { transform: scale(1.02) }
+.video .play { position: absolute; inset: 0; display: grid; place-items: center }
+.video .play span { width: 84px; height: 84px; border-radius: 50%; background: rgba(7,7,7,.72); border: 2px solid var(--accent); display: grid; place-items: center }
+.video .play span::after { content: ""; border-left: 24px solid var(--accent); border-top: 15px solid transparent; border-bottom: 15px solid transparent; margin-left: 6px }
+
+/* 4 つの柱 */
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px }
+@media (max-width: 1000px) { .pillars { grid-template-columns: repeat(2, 1fr) } }
+@media (max-width: 560px) { .pillars { grid-template-columns: 1fr } }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px }
+@media (max-width: 900px) { .trio { grid-template-columns: 1fr } }
+.pillars .panel b { font: 700 13px/1 var(--mono); color: var(--accent); letter-spacing: .14em; display: block; margin-bottom: 12px }
+.pillars ul { margin: 0; padding-left: 1.1em; color: var(--muted); font-size: 15px }
+
+/* スクショの並び(横に流す) */
+.gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 260px); gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 2px 18px; margin-top: 32px }
+.gallery article { scroll-snap-align: start }
+.gallery .num { font: 600 11px/1 var(--mono); color: var(--accent); letter-spacing: .16em; margin: 12px 0 6px }
+.gallery h3 { font-size: 16px; margin-bottom: 4px }
+.gallery p { font-size: 14px; color: var(--muted) }
+
+/* 記事のカード */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 32px }
+.card { display: block; color: inherit; text-decoration: none; transition: border-color .2s }
+.card:hover { border-color: var(--accent) }
+.card .kind { font: 600 11px/1 var(--mono); color: var(--accent); letter-spacing: .16em; text-transform: uppercase }
+.card h3 { margin: 12px 0 8px; font: 700 20px/1.45 var(--serif) }
+.card p { color: var(--muted); font-size: 15px }
+
+/* 記事 */
+.article h1 { font-size: clamp(30px, 5vw, 46px) }
+.article h2 { font: 700 24px/1.45 var(--serif); margin: 48px 0 14px; padding-top: 22px; border-top: 1px solid var(--line) }
+.article ul { padding-left: 1.2em } .article li { margin-bottom: 6px }
+.article .with-shot { display: grid; grid-template-columns: 1fr 260px; gap: 36px; align-items: start }
+.article .with-shot .shot { position: sticky; top: 96px }
+@media (max-width: 760px) { .article .with-shot { grid-template-columns: 1fr } .article .with-shot .shot { position: static; max-width: 280px } }
+.callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 14px 18px; margin: 20px 0; font-size: 15px }
+.next { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px }
+
+/* 更新履歴 */
+.release { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding-block: 32px; border-top: 1px solid var(--line) }
+.release .ver { font: 700 30px/1 var(--mono); color: var(--accent) }
+.release h3 { margin-top: 18px } .release h3:first-child { margin-top: 0 }
+.release ul { margin: 0; padding-left: 1.1em; color: var(--ink) }
+.release li { margin-bottom: 4px }
+@media (max-width: 640px) { .release { grid-template-columns: 1fr; gap: 10px } }
+
+/* サポート */
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
+code { font: 600 15px/1.4 var(--mono); background: var(--panel2); border: 1px solid var(--line); padding: 7px 11px; border-radius: 6px; word-break: break-all; user-select: all }
+.copy { font: 600 13px/1 var(--mono); border: 1px solid var(--accent); color: var(--accent); background: none; padding: 10px 14px; border-radius: 6px; cursor: pointer }
+dl { margin: 0 } dt { font-weight: 700; padding-top: 18px; border-top: 1px solid var(--line) } dt:first-child { border-top: 0; padding-top: 0 }
+dd { margin: 6px 0 18px; color: var(--muted) } dd:last-child { margin-bottom: 0 }
+.policy h3 { font-size: 17px; margin: 26px 0 6px } .policy .date { font: 500 14px/1.6 var(--mono); color: var(--muted); margin-top: 24px }
+.policy .mail span { font-weight: 700 }
+.note { font-size: 14px; color: var(--muted) }
+.cta { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center }
+@media (max-width: 700px) { .cta { grid-template-columns: 1fr } }
+
+footer { border-top: 1px solid var(--line); padding-block: 40px 56px; font-size: 13px; color: var(--muted) }
+footer nav { display: flex; gap: 8px 22px; flex-wrap: wrap; margin-bottom: 18px; font-size: 14px }
+footer nav a { color: var(--ink); text-decoration: none } footer nav a:hover { color: var(--accent) }
+
+:root:not([data-lang="en"]) [data-l="en"] { display: none !important }
+:root[data-lang="en"] [data-l="ja"] { display: none !important }
+:root[data-lang="en"] h1, :root[data-lang="en"] h2 { letter-spacing: 0 }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/icon.png" alt="" width="36" height="36"><span><span data-l="ja"><b>QSO手帳</b></span><span data-l="en"><b>QSO Field Book</b></span><small>Amateur radio logbook</small></span></a>
+  <nav class="menu" aria-label="Menu"><a href="index.html"><span data-l="ja">トップ</span><span data-l="en">Home</span></a><a href="index.html#features"><span data-l="ja">機能</span><span data-l="en">Features</span></a><a href="guide.html"><span data-l="ja">使い方</span><span data-l="en">Guides</span></a><a href="changelog.html" aria-current="page"><span data-l="ja">更新履歴</span><span data-l="en">What’s new</span></a><a href="support.html"><span data-l="ja">サポート</span><span data-l="en">Support</span></a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="ja" aria-pressed="true">日本語</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+</div></header>
+<main>
+<section><div class="wrap narrow">
+<p class="label">What’s new</p>
+<h1><span data-l="ja">更新履歴</span><span data-l="en">What’s new</span></h1>
+<p class="lead"><span data-l="ja">アップデートは App Store から届きます。</span><span data-l="en">Updates are delivered through the App Store.</span></p>
+<div class="release"><div class="ver">1.5</div><div><div data-l="ja"><p>画面のデザインを一新した、大きな更新です。</p><h3>新しい画面</h3><ul><li>下のタブを「運用」「ログ」「実績」「シャック」の4つにまとめました。起動すると「運用」が開き、QSO の記録・POTA / SOTA・コンテストと、グレーライン・バンドプラン・ビーコンなどの「ツール」がそろっています</li><li>全体を、計器盤のような落ち着いたデザインに作り直しました。テーマカラーもそのまま使えます</li></ul><h3>ログ</h3><ul><li>交信一覧の上で「記録」「項目別」「グラフ」を切り替えられます</li><li>グラフでは、月ごと・季節ごとの交信数、曜日と時間帯、よく交信する方角が見られます</li><li>交信記録のディスプレイ「シンプル」も新しいデザインになりました</li></ul><h3>実績</h3><ul><li>マイページを土台に、アワード・バッジ、地図、認定証、QSL アルバム、QTH コレクションを1つのタブにまとめました</li><li>「宇宙」の地図を新しくしました。ISS・衛星・月・火星までを1枚に描き、ピンチで拡大、印をタップすると詳しい図(高さ・周期・周波数など)が開きます</li><li>マイページに「よく交信する方角」を追加</li><li>QSL アルバムを、交信した年ごとに区切りました</li><li>名前を変えました:「交信の一年」→「年間交信レポート」、「埋めていくタイル」→「QTH コレクション」</li></ul><h3>資料</h3><ul><li>バンドプランに、IARU 第1〜第3地域・アメリカ・イギリス・ドイツ・オーストラリアを追加しました</li><li>バンドプランとビーコンの一覧は、前に見ていた地域・バンド・位置から開きます</li><li>「シャック」に法令集・用語集をまとめました</li><li>MYリグ・アンテナは「機材」として整理しました</li></ul></div><div data-l="en"><p>A major update with an all-new design.</p><p>NEW LAYOUT</p><ul><li>Four tabs: Operating, Log, Achievements and Shack. The app opens on Operating, with QSO logging, POTA / SOTA, contests and Tools (gray line, band plans, beacons and more).</li><li>A calm, instrument-panel look across the app. Your theme color still applies.</li></ul><p>LOG</p><ul><li>Switch between Log, By field and Charts at the top of the log.</li><li>Charts show QSOs by month and season, weekday and hour, and your most worked directions.</li><li>The &quot;Simple&quot; QSO display has a new design.</li></ul><p>ACHIEVEMENTS</p><ul><li>My Page, awards, badges, maps, certificates, the QSL album and the QTH Collection now live in one tab.</li><li>New Space map: the ISS, satellites, the Moon and Mars on one chart. Pinch to zoom, tap a marker for a detail diagram (altitude, period, frequencies).</li><li>&quot;Most worked directions&quot; on My Page.</li><li>The QSL album is grouped by year.</li><li>Renamed: &quot;Annual QSO Report&quot; and &quot;QTH Collection&quot;.</li></ul><p>REFERENCE</p><ul><li>Band plans for IARU Regions 1-3, the US, UK, Germany and Australia.</li><li>Band plans and the beacon list reopen where you left off.</li><li>Laws and glossary are now in Shack.</li><li>My Rigs &amp; Antennas is organized as &quot;Equipment&quot;.</li></ul></div></div></div><div class="release"><div class="ver">1.4</div><div><div data-l="ja"><p>集める楽しさと、振り返る楽しさを加えた更新です。</p><h3>埋めていくタイル</h3><ul><li>交信した相手の都道府県・JCC・JCG・町村・区、海外の国・地域、州・省が、タイルになって並びます。交信すると色が付き、QSL を受け取ると金の縁が付きます</li><li>国内のタイルは、家紋と土地の名物を組み合わせた印です。外枠の形は、都道府県・市・郡・町村・区で違います</li><li>アメリカ・カナダ・オーストラリア・イギリス・ロシアの州などは、一枚ずつ絵の違う切手風のタイル。QSL を確認すると消印が押されます</li><li>並べ方は4種類。名前つきの大きなタイル、小さなタイル、画面一面に並べる表示と、まだの番号を探しやすい「番号の盤」です</li><li>ホームのカードと、マップの「タイルで見る」から開けます。これまでの「コレクション」は、この画面にまとめました</li></ul><h3>マイページ</h3><ul><li>ホームの自局のコールサインから開きます。階級・レベル、交信カレンダー、いちばん遠い交信などの記録、よく出ている時間、今年と去年の比較、歩みの年表を見られます</li><li>「交信の一年」で、その年のまとめを1枚の画像にできます。デザインは9種類で、レベルが上がると増えます。はがきから B1 までの大きさで、印刷や書き出しもできます</li></ul><h3>マップ</h3><ul><li>「グレーライン・方位・距離」を、「資料」タブから「マップ」タブへ移しました。DX クラスタ・衛星・オーロラの表示も、ここから使えます</li></ul></div><div data-l="en"><p>More to collect, and new ways to look back.</p><p>TILE WALL</p><ul><li>Prefectures, JCC, JCG, towns and wards of Japan, countries and regions, and states and provinces line up as tiles. They fill with color when you work them and gain a gold border when you receive a QSL</li><li>Tiles for Japan combine family crests with local specialties. The frame differs for prefectures, cities, counties, towns and wards</li><li>Tiles for the USA, Canada, Australia, the UK and Russia are styled like stamps, each with its own picture, and are postmarked when the QSL is confirmed</li><li>Four layouts: large tiles with names, small tiles, a full wall of pictures, and a number board for finding the ones you still need</li><li>Open it from the card on Home or &quot;View as tiles&quot; on the maps. The former Collection screen is now part of it</li></ul><p>MY PAGE</p><ul><li>Tap your callsign on Home to see your rank and level, QSO calendar, longest contact, busiest hours, this year vs. last, and a timeline</li><li>&quot;Year in QSOs&quot; turns your year into one image. There are nine designs, with more unlocking as you level up, and you can print or export it, from postcard to B1 poster size</li></ul><p>MAP</p><ul><li>&quot;Grayline, Bearing &amp; Distance&quot; moved from the Reference tab to the Map tab, along with DX cluster, satellites and aurora</li></ul></div></div></div><div class="release"><div class="ver">1.3</div><div><div data-l="ja"><p>交信のやる気を上げる新しい特典と、DX の道具を加えた大きな更新です。</p><h3>無線機の表示と特典</h3><ul><li>交信記録のいちばん上を、液晶付きの無線機のような表示にできます。琥珀・緑・青の液晶、蛍光表示管、ニキシー管、アナログメーターの 6 種類で、レベルが上がると増えます(設定 → 外観で、いままでの表示にも戻せます)</li><li>ホームに、次の特典まであと何レベルかを表示。レベルアップのお祝いから、その場で試せます</li><li>認定証のデザインを、アワードの難しさに合わせて 5 段階にしました。印刷用(PDF)にも書き出せます(レベルで解放)</li></ul><h3>DX ツール(「資料」タブ)</h3><ul><li>昼と夜の境目(グレーライン)の地図と、相手局への方位・距離(ショートパス・ロングパス)</li><li>CQ ゾーン・ITU ゾーン・IARU の地域・時差・グリッド・大陸の地図</li><li>DX クラスタ・アマチュア衛星・オーロラの予報を地図に重ねられます。選んだときだけネットから公開データを受け取ります。記録を送ることはありません</li></ul><h3>地図</h3><ul><li>日本地図と DX 地図に「横画面」ボタン。都道府県や国をタップすると、横向きのまま拡大します</li><li>都道府県の地図で市区町村をタップすると、JCC・JCG・町村番号が出ます</li></ul><h3>記録</h3><ul><li>コールサイン用のキーボード。数字・英字・「/」を切り替えずに打てます</li><li>コールサインの 0 を、斜線付きの「Ø」で表示します。QSL カードではオン・オフを選べます</li><li>RST で「59+20」のように、S9 より強い信号を記録できます</li><li>いまの交信と過去の交信の入力を分けました。過去の交信は、交信一覧の「+」から入れます</li><li>運用設定を作り直しました。登録した内容は、勝手に書き換わりません</li><li>距離・標高・気温の単位を切り替えられます</li><li>国・地域ごとの DX コード(Turbo HAMLOG)に対応しました</li></ul><h3>QSL・免許状・そのほか</h3><ul><li>紙の QSL を撮ったとき、交信がなければ新しく記録でき、カードも自動で付きます</li><li>縦型の QSL カードに対応し、紙の表・裏・eQSL の種類を後から変えられます</li><li>免許状のロックを、Face ID・Touch ID・iPhone のパスコードで解除できます</li><li>ライトモードの見やすさを改善しました</li></ul></div><div data-l="en"><p>A big update with new unlocks to keep you on the air, plus a set of DX tools.</p><p>RADIO DISPLAYS AND UNLOCKS</p><ul><li>A radio-style header for your QSO records, in six looks: amber, green and blue LCD, VFD, Nixie tubes and an analog meter. They unlock as you level up (you can switch back in Settings &gt; Appearance)</li><li>Home shows how many levels until your next unlock, and you can try it right from the level-up screen</li><li>Certificates come in five designs based on how hard the award is, and can be exported as a print-ready PDF (unlocked by level)</li></ul><p>DX TOOLS (REFERENCE TAB)</p><ul><li>A grayline map, plus bearing and distance by short path and long path</li><li>Maps of CQ zones, ITU zones, IARU regions, time zones, grids and continents</li><li>Overlay DX cluster spots, amateur satellites and the aurora forecast. Public data is received online only when you choose it, and your log is never sent</li></ul><p>MAPS</p><ul><li>A Landscape button on the Japan and DX maps. Tap a prefecture or country to enlarge it</li><li>Tap a city, town or village to see its JCC, JCG or town number</li></ul><p>LOGGING</p><ul><li>A callsign keyboard: numbers, letters and &quot;/&quot; without switching</li><li>Zeros in callsigns are shown with a slash (Ø). You can turn this on or off for each QSL card design</li><li>Record signals stronger than S9, such as &quot;59+20&quot;</li><li>Live and past contacts are entered separately. Add past contacts with &quot;+&quot; in the log</li><li>Rebuilt station setup: your saved setups no longer change on their own</li><li>Choose units for distance, elevation and temperature</li><li>DX codes (Turbo HAMLOG) for each entity</li></ul><p>QSL, LICENSES AND MORE</p><ul><li>Photograph a paper QSL with no matching contact, and log it as a new one with the card attached</li><li>Portrait QSL cards are supported, and you can change a card&#x27;s type later</li><li>Unlock your license page with Face ID, Touch ID or your passcode</li><li>Easier to read in light mode</li></ul></div></div></div><div class="release"><div class="ver">1.1</div><div><div data-l="ja"><ul><li>QSL カードの裏面(宛名・記入欄)を印刷用に作れるようになりました。JARL の QSL ビューローの決まりに合わせた転送枠に、相手のコールサインが入ります</li><li>eQSL 用に、交信の欄を空けた「背景のデザインだけ」の画像を書き出せるようになりました</li><li>カードの書体を増やし、本文の書体も選べるようにしました(レベルで選べるようになります)</li><li>リグ・アンテナ、出力、PSE / TNX QSL、天気・気温をカードに書き足せるようになりました</li><li>指で書いたサインをカードに入れられるようになりました</li><li>カードの項目の位置を、指でずらせるようになりました</li><li>印刷用は表と裏をまとめて書き出せるようになり、プレビューを拡大して確かめられるようになりました</li><li>印刷用・eQSL 用とも、カードに入れる項目をオン・オフで選べるようになりました</li><li>印刷用・eQSL 用に、自局のコールサインを「/1」などを付けて書けるようになりました</li><li>保存できる色を最大 20 色にしました(はじめは 3 色で、レベルで増えます)</li><li>印刷用・eQSL 用の書き出しには、秘密のマーク(バーコードなど)を入れないようにしました</li></ul></div><div data-l="en"><ul><li>Make the back side of your QSL card (address &amp; log) for printing, with a destination callsign frame that follows the JARL QSL Bureau rules</li><li>Export a &quot;background design only&quot; image for eQSL, with the QSO fields left empty</li><li>More callsign fonts, and a choice of body font (unlock as you level up)</li><li>Add your rig and antenna, power, PSE / TNX QSL, and weather to the card</li><li>Add a signature drawn with your finger</li><li>Drag card items into the position you like</li><li>Export the front and back together for printing, with a zoomable preview</li><li>Choose which items go on the card for both print and eQSL exports</li><li>Add a suffix such as &quot;/1&quot; to your callsign for print and eQSL exports</li><li>Save up to 20 colors (3 at first, more as you level up)</li><li>Secret marks (such as the barcode) are no longer included in print and eQSL exports</li></ul></div></div></div><div class="release"><div class="ver">1.0</div><div><div data-l="ja"><p>最初の版です。</p></div><div data-l="en"><p>First release.</p></div></div></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <nav><a href="guide.html"><span data-l="ja">使い方</span><span data-l="en">Guides</span></a><a href="changelog.html"><span data-l="ja">更新履歴</span><span data-l="en">What’s new</span></a><a href="support.html"><span data-l="ja">サポート</span><span data-l="en">Support</span></a><a href="privacy.html"><span data-l="ja">プライバシーポリシー</span><span data-l="en">Privacy Policy</span></a><a href="https://apps.apple.com/jp/app/id6842359957" data-l="ja">App Store</a><a href="https://apps.apple.com/app/id6842359957" data-l="en">App Store</a></nav>
+  <p data-l="ja">QSO手帳は個人が開発したアプリです。POTA・SOTA・eQSL・LoTW・JARL などの公式アプリではなく、各団体とは関係ありません。アワード・バッジ・階級・認定証は、このアプリの中だけの記念・目安です。</p>
+  <p data-l="en">QSO Field Book is an independently developed app. It is not an official app of POTA, SOTA, eQSL, LoTW, JARL or any other organization, and is not affiliated with them. Awards, badges, ranks and certificates are keepsakes within this app only.</p>
+  <p>App Store は Apple Inc. のサービスマークです。 / App Store is a service mark of Apple Inc.</p>
+</div></footer>
+
+<script>
+(function () {
+  var root = document.documentElement, KEY = "qfb-lang";
+  function set(l, save) {
+    root.dataset.lang = l; root.lang = l;
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === l)); });
+    document.title = l === "en" ? root.dataset.titleEn : root.dataset.titleJa;
+    if (save) { try { localStorage.setItem(KEY, l); } catch (e) {} }
+  }
+  var q = (location.search.match(/lang=(ja|en)/) || [])[1] || location.hash.replace("#", ""), saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  set(q === "en" || q === "ja" ? q : (saved || ((navigator.language || "ja").toLowerCase().indexOf("ja") === 0 ? "ja" : "en")), false);
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.set, true); }); });
+  document.querySelectorAll(".copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var done = function () { var t = b.textContent; b.textContent = b.dataset.done; setTimeout(function () { b.textContent = t; }, 1600); };
+      var sel = function () { var c = document.querySelector(".mail code"); var r = document.createRange(); r.selectNodeContents(c); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+      try { navigator.clipboard.writeText(b.dataset.copy).then(done, sel); } catch (e) { sel(); }
+    });
+  });
+  // 日本語の見出しを言葉の切れ目で折り返す(auto-phrase が使えない Safari などのため。使えるブラウザでも害はない)。
+  // 句読点・中黒・ダッシュ・空白のあと、漢字・カタカナ・英数字・」に続く助詞のあとで区切り、区切った塊の中では折り返さない
+  {
+    var cut = /([、。・―\s]+|(?:[^ぁ-ゟ\s][をがはにでとへのも](?=.)))/g;
+    document.querySelectorAll("h1, h2, h3").forEach(function (h) {
+      var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [], n;
+      while ((n = w.nextNode())) nodes.push(n);
+      nodes.forEach(function (t) {
+        var s = t.nodeValue, parts = [], last = 0;
+        if (!/[\u3040-\u30ff\u4e00-\u9fff]/.test(s)) return;
+        s.replace(cut, function (m, g, i) { parts.push(s.slice(last, i + m.length)); last = i + m.length; return m; });
+        parts.push(s.slice(last));
+        parts = parts.filter(function (p) { return p; });
+        if (parts.length < 2) return;
+        var f = document.createDocumentFragment();
+        parts.forEach(function (p) {
+          var m = p.match(/^(\s*)([\s\S]*?)(\s*)$/);
+          if (m[1]) f.appendChild(document.createTextNode(m[1]));
+          if (m[2]) { var e = document.createElement("span"); e.className = "ph"; e.textContent = m[2]; f.appendChild(e); }
+          if (m[3]) f.appendChild(document.createTextNode(m[3]));
+        });
+        t.parentNode.replaceChild(f, t);
+      });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
