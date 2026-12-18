@@ -178,33 +178,39 @@ footer nav a { color: var(--ink); text-decoration: none } footer nav a:hover { c
 <h3>1. 取り扱う情報</h3>
 <p>本アプリが扱う個人に関わる情報は、利用者が入力した「自分のコールサイン(複数可)」「自分の運用場所(都道府県・市郡区番号・緯度経度・グリッドロケータ・標高)」「使用する無線機・アンテナ・送信出力」「交信相手のコールサイン」「交信相手のオペレーター名」です。このほか、交信日時、周波数、モード、RSTレポート、都道府県、市郡区番号、州・地域、緯度経度、POTA/SOTA の番号、コンテストのナンバー、QSL のやり取りの有無、メモなどの交信記録を扱います。</p>
 <p>このほか、利用者が登録した場合に限り、受け取った QSL カードの写真、無線局免許状・無線従事者免許証の写真と記載内容(氏名・住所・生年月日・免許の番号・有効期間など)を扱います。</p>
+<p>宇宙天気を交信に残した場合は、そのときの宇宙天気の値(K 指数・太陽フラックスなど)も交信記録として扱います。</p>
 <h3>2. 保存場所</h3>
 <p>これらの情報は、利用者の端末の中だけに保存されます。写真と免許状・免許証の記載内容は、端末のロック中は読めないように保護して保存します。本アプリは、これらの情報をインターネット上のサーバーへ送信しません。写真の文字の読み取りは端末内で行います。</p>
 <h3>3. 外部への送信・提供</h3>
-<p>本アプリは、情報を開発者や第三者へ送信・提供しません。広告、アクセス解析、ログイン機能はありません。読み上げ機能は端末内の音声合成を使い、通信しません。再免許のお知らせは端末内の通知機能を使います。カメラは、利用者が撮影を選んだときに限り使います。マイクと音声認識は、利用者がコールサインの音声入力を選んだときに限り使います。話した音声は端末内で文字にし、録音して保存したり送信したりしません(端末内で文字にできない端末・言語では、音声入力は使えません)。バンドプラン・法令集などの資料にある公式サイトへのリンクは、利用者がタップしたときに限り Safari などのブラウザで開きます。</p>
+<p>本アプリは、情報を開発者や第三者へ送信・提供しません。広告、アクセス解析、ログイン機能はありません。読み上げ機能は端末内の音声合成を使い、通信しません。再免許のお知らせと、「Eスポの季節」のお知らせ(オンにしたときだけ)は、端末内の通知機能を使います。カメラは、利用者が撮影または QR コードの読み取りを選んだときに限り使います。マイクと音声認識は、利用者がコールサインの音声入力を選んだときに限り使います。話した音声は端末内で文字にし、録音して保存したり送信したりしません(端末内で文字にできない端末・言語では、音声入力は使えません)。バンドプラン・法令集などの資料にある公式サイトへのリンクは、利用者がタップしたときに限り Safari などのブラウザで開きます。</p>
 <p>「運用」の「グレーライン」の地図では、利用者が「DX クラスタ」「衛星」「オーロラ」を重ねて表示することを選んだときに限り、公開データをインターネットから受け取ります(はじめはオフです)。受け取り先は、DX クラスタのスポットが HamQTH.com、衛星の軌道データが CelesTrak、オーロラの予報がアメリカ海洋大気庁(NOAA)です。また「運用」の「宇宙天気」の画面を開いたとき、および利用者が「交信に残す」をオンにして QSO を記録したときに限り、アメリカ海洋大気庁(NOAA)から宇宙天気の公開データを受け取ります(はじめはオフです)。利用者が宇宙天気の画面で「過去の交信にも付ける」を押したときに限り、GFZ ドイツ地球科学研究センターから K 指数・太陽フラックスの公開データを受け取ります。このとき送るのは、交信のあった期間(日付)だけです。このとき本アプリは、コールサイン・位置・交信記録など、利用者が入力した情報を送りません。ただし、インターネットの通信の仕組み上、IP アドレスなどの接続の情報は受け取り先に伝わります。その取り扱いは、各サービスの定めに従います。</p>
-<h3>4. ファイルの書き出し</h3>
+<h3>4. QSL カードの QR コード</h3>
+<p>本アプリで作る QSL カードには、利用者が選んだ場合に QR コードを入れられます。QR コードに入るのは、カードに印刷されている内容(双方のコールサイン・交信日時・バンド・モード・RST)だけです。カードを受け取った人が本アプリの「QR コードで照合」で読み取ると、その人の端末の中で、その人の交信記録と照らし合わせます。このとき本アプリは、交信記録をサーバーへ送ったり、どこかに預けたりしません。</p><p>QR コードを iPhone のカメラなどで読むと、ブラウザで本アプリのサイトのページ(q.html)が開き、カードの内容を表示します。カードの内容は URL の「#」より後ろに入っており、ブラウザの中だけで表示され、サイトのサーバーには送られません。ただし、ほかのウェブページと同じように、ページを開くと IP アドレスなどの接続の情報がサイトの公開に使っている GitHub Pages に伝わります。その取り扱いは GitHub の定めに従います。</p>
+<h3>5. ファイルの書き出し</h3>
 <p>利用者が「ADIFで書き出し」を行った場合に限り、利用者が選んだ保存先(例:iCloud Drive)にファイルが作られます。その保存先での取り扱いは、各サービスの規約に従います。</p>
-<h3>5. 情報の削除</h3>
+<h3>6. 情報の削除</h3>
 <p>「シャック」の「すべてのデータを削除」、またはアプリの削除により、端末内の情報を削除できます。</p>
-<h3>6. お問い合わせ</h3>
+<h3>7. お問い合わせ</h3>
 <p class="mail"><span>メール</span> <code>sat_dynamic@icloud.com</code></p>
-<p class="date">制定日:2026年11月28日(改定:2026年12月16日)</p></div><div data-l="en"><p>QSO Field Book (“the App”) respects your privacy.</p>
+<p class="date">制定日:2026年11月28日(改定:2026年12月18日)</p></div><div data-l="en"><p>QSO Field Book (“the App”) respects your privacy.</p>
 <h3>1. Information handled</h3>
 <p>The personal information the App handles is what you enter: your callsign(s), your operating location (prefecture, city/county/ward number, latitude/longitude, grid locator, elevation), your radio, antenna and transmit power, the callsigns of stations you contact, and their operator names. The App also handles QSO records such as date and time, frequency, mode, RST reports, prefecture, city/county/ward numbers, state/region, latitude/longitude, POTA/SOTA references, contest numbers, QSL status and notes.</p>
 <p>Only if you add them, the App also handles photos of QSL cards you received, and photos and details of your radio station and operator licenses (name, address, date of birth, license numbers, validity and so on).</p>
+<p>If you save space weather with your QSOs, the space weather values at that time (such as the K index and solar flux) are handled as part of the QSO record.</p>
 <h3>2. Where it is stored</h3>
 <p>This information is stored only on your device. Photos and license details are stored with protection so they cannot be read while the device is locked. The App does not send it to any server on the internet. Text in photos is recognized on the device.</p>
 <h3>3. Sending or sharing</h3>
-<p>The App does not send or provide information to the developer or any third party. There are no ads, analytics or logins. The speech feature uses the voice on your device and does not connect to the network. Renewal reminders use the device’s local notifications. The camera is used only when you choose to take a photo. The microphone and speech recognition are used only when you choose to enter a callsign by voice. Your speech is turned into text on the device and is not recorded, saved or sent (voice input isn&#x27;t available on devices or languages where this can&#x27;t be done on the device). Links to official websites on the Reference screen open in a browser such as Safari only when you tap them.</p>
+<p>The App does not send or provide information to the developer or any third party. There are no ads, analytics or logins. The speech feature uses the voice on your device and does not connect to the network. Renewal reminders and the optional sporadic E season reminder use the device’s local notifications. The camera is used only when you choose to take a photo or scan a QR code. The microphone and speech recognition are used only when you choose to enter a callsign by voice. Your speech is turned into text on the device and is not recorded, saved or sent (voice input isn&#x27;t available on devices or languages where this can&#x27;t be done on the device). Links to official websites on the Reference screen open in a browser such as Safari only when you tap them.</p>
 <p>On the gray line map in Operating, the App receives public data over the internet only when you choose to show “DX cluster”, “Satellites” or “Aurora” (all off at first). DX cluster spots come from HamQTH.com, satellite orbital data from CelesTrak, and the aurora forecast from the U.S. National Oceanic and Atmospheric Administration (NOAA). The App also receives public space weather data from NOAA, only when you open the Space Weather screen in Operating, or when you log a QSO with “Save with QSOs” turned on (off at first). Only when you tap “Add to past QSOs” on the Space Weather screen, the App receives public K index and solar flux data from GFZ German Research Centre for Geosciences; it sends only the date range of your QSOs. The App does not send the information you entered, such as callsigns, locations or QSO records. As with any internet connection, connection details such as your IP address reach these services and are handled under their own policies.</p>
-<h3>4. Exporting files</h3>
+<h3>4. QR codes on QSL cards</h3>
+<p>If you choose, QSL cards you make in the App can carry a QR code. It holds only what is printed on the card (both callsigns, date and time, band, mode and RST). When the person who receives the card scans it with “Confirm with QR code” in the App, it is checked against their own log on their device. The App does not send logs to a server or store them anywhere else.</p><p>If the code is scanned with a phone camera instead, a page on this website (q.html) opens in the browser and shows the card’s details. The details are carried after the “#” in the address, are shown only within the browser and are not sent to the website’s server. As with any web page, connection details such as your IP address reach GitHub Pages, which hosts this website, and are handled under GitHub’s policies.</p>
+<h3>5. Exporting files</h3>
 <p>Only when you use “Export ADIF” is a file created in the location you choose (for example, iCloud Drive). Its handling there follows that service’s terms.</p>
-<h3>5. Deleting information</h3>
+<h3>6. Deleting information</h3>
 <p>You can delete the information on your device with “Delete all data” in Shack or by deleting the App.</p>
-<h3>6. Contact</h3>
+<h3>7. Contact</h3>
 <p class="mail"><span>Email</span> <code>sat_dynamic@icloud.com</code></p>
-<p class="date">Effective date: November 28, 2026 (revised December 16, 2026)</p></div></div>
+<p class="date">Effective date: November 28, 2026 (revised December 18, 2026)</p></div></div>
 </div></section>
 </main>
 <footer><div class="wrap">
